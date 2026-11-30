@@ -1,0 +1,95 @@
+{
+  "project": "loxharness",
+  "workspace_root": "D:\\文档\\编程\\loxharness",
+  "gate": "G0",
+  "gate_name": "需求进入",
+  "status": "reset_pending",
+  "status_note": "因 OW 方向级纠偏（Go 为 harness 核心 + TS/Rust/Python 主语言 + 参照主流成熟 harness），本门禁所有既有输入作废，待 CHANGE-20261129-002 处理后从 R1 重开。",
+  "created_at": "2026-11-29T04:25:00+08:00",
+  "created_by": "Coordinator_Agent",
+  "trigger": "QA_Agent 预审 BLOCKER（QA-20261129-PRE-001）：要求先发起 G0 正式 REVIEW_REQUEST；Coordinator 采纳并调整排期。",
+  "review_request": {
+    "msg_id": "REVIEW-20261129-G0-R1",
+    "type": "REVIEW_REQUEST",
+    "round_no": 1,
+    "max_rounds": 6,
+    "deadline": "2026-11-29T12:00:00+08:00",
+    "to_agents": ["PM_Agent", "Design_Agent", "Arch_Agent", "FE_Agent", "BE_Agent", "QA_Agent", "SRE_Agent"]
+  },
+  "documents": [
+    {
+      "path": "docs/superpowers/DECISIONS.md",
+      "version": "decisions:v0.3",
+      "sha256": "9352929de7d9cd12f7988fdd632060803073ec1474e91a54df9d90ad42d27334"
+    },
+    {
+      "path": "AGENTS.md",
+      "version": "agents:v1.0-2026-11-29",
+      "sha256": "aba86daae463665f0da586a8d3168d94843aec1f95c3916cca8474f8f0863ed0"
+    },
+    {
+      "path": "docs/project-architecture.md",
+      "version": "arch:v1.0-draft-2026-11-29",
+      "sha256": "63f46d6f3ea420cb810224a6badc9ec743cf4cf5d7c600dc33e33fee6fff502a"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-28-loxharness-master-brief.md",
+      "version": "master-brief:2026-11-28",
+      "sha256": "df24d83a8741482f7b0145847e55d09afbbd3c413c4fe57dd3d922fe88664ef5"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-28-loxharness-product-architecture.md",
+      "version": "product-arch:2026-11-28",
+      "sha256": "397b54a3cca3dbf98be861e2de04c9e127ff22ada8855dba87b98a9fc0bdc6c2"
+    },
+    {
+      "path": "docs/loxharness项目原始需求.docx",
+      "version": "original-requirements:docx",
+      "sha256": "5de36d6e90aa8c93f8693ca7a2e9d43c4f5010714fff800ab4e43b72ed7ce14f"
+    }
+  ],
+  "required_outputs": [
+    "每 Agent 一条 AGENT_INPUT：需求条目理解、优先级、影响范围、是否建议正式评审",
+    "PM 发布需求分级 DECISION",
+    "Coordinator 汇总并生成 G0 gate_record"
+  ],
+  "open_questions": [
+    "Q1 需求条目清单是否与 DECISIONS D-01~D-22 一一对应，有无遗漏",
+    "Q2 优先级分级标准（P0/P1/P2）与 v1 范围",
+    "Q3 各 Agent 的影响范围与参与门禁",
+    "Q4 是否将现有 12+ 份文档纳入正式评审范围"
+  ],
+  "rounds": [
+    {
+      "round_no": 1,
+      "max_rounds": 6,
+      "status": "collecting",
+      "inputs": [
+        {
+          "msg_id": "ARCH-AGENT-20261129-G0-R1-001",
+          "from_agent": "Arch_Agent",
+          "received_at": "2026-11-29T04:07:05+08:00",
+          "stance": "conditional",
+          "summary": "需求条目与 D-01~D-22 大体对应；master-brief 与 product-architecture 含过时口径，须在 G1 前统一到 v0.3；建议正式评审但先修订材料。",
+          "conditions": [
+            "C1 G1 前统一 master-brief §二/§六/§九 与 product-architecture §1.4/§5/§8.1/§11 到 DECISIONS v0.3，重锁 sha256；Coordinator+文档所有者",
+            "C2 G1 需求条目表把单一对话框、不要看板/成长树、节点 9 问/原始记录入口列为可验收项并映射 D-01~D-22 与 P1 验收；PM+Design+Arch",
+            "C3 PM 需求分级 DECISION 以 D-17 为 v1 范围基线，DeerFlow/LLM Space 为实现建议而非需求；PM",
+            "C4 Arch 在 G3 逐块回应执行层/事实层/项目隔离/评审证据/前端投影/沙箱边界六块；Arch"
+          ],
+          "blocking": false
+        }
+      ],
+      "abstain": [],
+      "open_items": [
+        "C1 材料口径统一 + 重锁 sha256（G1 前）",
+        "C2 G1 需求条目表补可验收项（G1）",
+        "C3 PM 需求分级 DECISION 以 D-17 为基线（G0 汇总）",
+        "C4 Arch G3 六块技术影响（G3）"
+      ]
+    }
+  ],
+  "decision_owner": "PM_Agent",
+  "change_requests": ["CHANGE-20261129-001（C1 材料口径统一，影响 G0/G1）"],
+  "next_action": "继续收集 G0 R1 输入；CHANGE-20261129-001 修订 master-brief/product-architecture 并重锁 sha256；PM 汇总需求分级 DECISION"
+}

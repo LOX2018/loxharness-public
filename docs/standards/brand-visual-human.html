@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loxharness 品牌视觉 · 人类视角版</title>
+<style>
+  :root{
+    --ink:#12201B; --ink2:#3F4C47; --ink3:#6B7873;
+    --line:#E3E8E5; --line2:#F0F4F2;
+    --soft:#F6F8F7;
+    --brand:#1F6F5C; --brand-d:#17584A; --brand-l:#6DBB9F; --brand-soft:#E9F3EF;
+    --ok:#1F7A4D; --run:#1B6FB5; --risk:#A65F00; --block:#C0392B; --unk:#6B4E9E;
+    --dark-bg:#0A0F0C; --dark-surf:#141D19;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono,.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(31,111,92,.3)}
+  a:hover{border-bottom-color:var(--brand)}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--dark-bg);color:#E9F1ED;padding:64px 0 48px}
+  .hero .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--brand-l);margin:0 0 18px;font-weight:600}
+  .hero h1{font-size:40px;line-height:1.15;margin:0 0 18px;font-weight:600;letter-spacing:-.01em;color:#fff}
+  .hero h1 small{display:block;font-size:15px;font-weight:400;color:#9FB3AB;letter-spacing:.02em;margin-top:10px}
+  .hero .claim{font-size:19px;line-height:1.7;margin:0 0 26px;color:#D8E6DF;max-width:44ch}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .hero .meta span{font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(109,187,159,.35);color:#B7CFC5;background:rgba(109,187,159,.07)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;padding-top:22px;border-top:1px solid rgba(255,255,255,.09)}
+  .toc a{color:#A9C6BA;border:none}
+  .toc a:hover{color:#fff}
+  .toc a b{color:var(--brand-l);font-weight:600;margin-right:6px}
+
+  /* ---------- sections ---------- */
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .sec-head{margin:0 0 10px;display:flex;align-items:baseline;gap:14px}
+  .sec-no{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.1em}
+  h2{font-size:25px;line-height:1.35;margin:0;font-weight:600;letter-spacing:-.005em}
+  .lede{color:var(--ink2);max-width:70ch;margin:12px 0 30px;font-size:15.5px}
+  h3{font-size:17px;margin:38px 0 14px;font-weight:600}
+  h3:first-child{margin-top:0}
+  p{margin:0 0 14px}
+  .note{font-size:13.5px;color:var(--ink3);margin:10px 0 0}
+  .xref{display:inline-block;font-size:12.5px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 0 18px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  @media(max-width:860px){.g3,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.g2,.g3,.g5{grid-template-columns:1fr}}
+
+  /* ---------- personality ---------- */
+  .word{border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;background:#fff}
+  .word h4{margin:0 0 4px;font-size:18px;font-weight:600}
+  .word .en{font-size:12px;letter-spacing:.1em;color:var(--brand);text-transform:uppercase;margin:0 0 12px}
+  .word p{font-size:14px;color:var(--ink2);margin:0}
+  .callout{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0 0;font-size:14.5px;color:#1B3A31}
+
+  /* ---------- color ---------- */
+  .swatch{border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+  .swatch .bar{height:132px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;color:#fff}
+  .swatch .bar .k{font-family:ui-monospace,Consolas,monospace;font-size:13px;opacity:.92}
+  .swatch .bar .v{font-family:ui-monospace,Consolas,monospace;font-size:20px;font-weight:600;letter-spacing:.02em}
+  .swatch .cap{padding:12px 16px;background:#fff;font-size:13.5px;color:var(--ink2)}
+  .pill{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:#fff}
+  .pill.pass{border-color:#BEE3CF;background:#EDF8F2;color:#166B44}
+  .pill.fail{border-color:#F2C7C1;background:#FDF0EE;color:#A23425}
+
+  .ramp{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--line);height:64px}
+  .ramp div{flex:1;position:relative}
+  .ramp div span{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:10.5px;font-family:ui-monospace,Consolas,monospace;color:#fff;opacity:.85}
+  .ramp div.lt span{color:#4A5651}
+  .graydemo{display:grid;gap:10px;margin-top:16px}
+  .graydemo div{font-size:14px;padding:10px 14px;border-radius:8px;background:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:14px}
+
+  .state{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .state .top{height:66px;display:flex;align-items:center;gap:9px;padding:0 15px;color:#fff;font-weight:600;font-size:15px}
+  .state .top svg{flex:none}
+  .state .body{padding:13px 15px 15px;font-size:13.5px;color:var(--ink2);flex:1}
+  .state .body .ct{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink3);margin-bottom:6px}
+  .state.unk{border:2px dashed var(--unk)}
+  .state.unk .top{background:transparent;color:var(--unk);border-bottom:2px dashed rgba(107,78,158,.35)}
+
+  .viz{display:flex;gap:10px;flex-wrap:wrap}
+  .viz .c{flex:1 1 130px;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+  .viz .c .b{height:56px}
+  .viz .c .t{padding:8px 10px;font-size:12px;font-family:ui-monospace,Consolas,monospace;color:var(--ink2);background:#fff}
+  .bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:18px 20px 0;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:16px}
+  .bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;height:100%}
+  .bars .col i{display:block;width:100%;border-radius:4px 4px 0 0}
+  .bars .col b{font-size:11px;font-family:ui-monospace,Consolas,monospace;color:var(--ink3);font-weight:400;padding-bottom:10px}
+
+  .darkpanel{background:var(--dark-bg);border-radius:12px;padding:22px;color:#DCE9E3}
+  .darkpanel .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .darkpanel .chip2{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--dark-surf);border:1px solid rgba(255,255,255,.08)}
+  .darkpanel .dot{width:8px;height:8px;border-radius:50%}
+  .lightpanel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+
+  /* ---------- logo / mascot ---------- */
+  .brandcard{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;display:flex;flex-direction:column}
+  .brandcard.rec{border-color:#BFDFD2;box-shadow:0 0 0 3px var(--brand-soft)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+  .tag.rec{background:var(--brand);color:#fff}
+  .tag.drop{background:#F1F3F2;color:#7A8782;border:1px solid var(--line)}
+  .logo-stage{display:flex;align-items:center;gap:26px;padding:18px 0 14px}
+  .logo-stage .big{color:var(--brand)}
+  .sizes{display:flex;align-items:flex-end;gap:16px;color:var(--ink2)}
+  .sizes figure{margin:0;text-align:center}
+  .sizes figcaption{font-size:10.5px;color:var(--ink3);margin-top:6px;font-family:ui-monospace,Consolas,monospace}
+  .inv{background:var(--dark-surf);border-radius:8px;padding:12px 14px;color:#EAF2EE;display:flex;align-items:center;gap:12px;font-size:12px;color:#A9C6BA}
+  .brandcard h4{margin:0 0 6px;font-size:17px;font-weight:600}
+  .brandcard .why{font-size:13.5px;color:var(--ink2);margin:0 0 12px}
+  .brandcard .verdict{font-size:13.5px;margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line2);color:var(--ink2)}
+
+  /* ---------- style rules ---------- */
+  .rule{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+  .rule .n{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--brand);letter-spacing:.08em;margin-bottom:6px}
+  .rule h4{margin:0 0 8px;font-size:16px;font-weight:600}
+  .rule p{font-size:13.5px;color:var(--ink2);margin:0}
+  .tscale{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+  .tscale div{display:flex;align-items:baseline;gap:16px}
+  .tscale span:first-child{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--ink3);width:52px;flex:none}
+  .radii{display:flex;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+  .radii figure{margin:0;text-align:center}
+  .radii .box{width:74px;height:56px;background:var(--brand-soft);border:1.5px solid var(--brand)}
+  .radii figcaption{font-size:11.5px;color:var(--ink3);margin-top:7px;font-family:ui-monospace,Consolas,monospace}
+
+  /* ---------- decisions ---------- */
+  .decide{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .decide h4{margin:0 0 4px;font-size:16px;font-weight:600}
+  .decide .q{font-size:13px;color:var(--ink3);margin:0 0 14px}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;position:relative}
+  .opt:hover{border-color:#BFDFD2;background:#FAFDFB}
+  .opt:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .opt .rec-flag{font-size:11px;font-weight:600;color:var(--brand);margin-left:8px;border:1px solid #BFDFD2;background:var(--brand-soft);border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .opt .d{display:block;font-size:12.5px;color:var(--ink3);margin-top:3px}
+  .opt.sel{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+  .opt.sel::after{content:"✓";position:absolute;right:14px;top:12px;color:var(--brand);font-weight:700}
+  .summary{margin-top:24px;border:1px dashed #BFDFD2;background:#FAFDFB;border-radius:12px;padding:18px 20px}
+  .summary h5{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--brand);font-weight:600}
+  .summary pre{margin:0;font:14px/1.9 ui-monospace,Consolas,"PingFang SC",monospace;white-space:pre-wrap;color:var(--ink);user-select:all}
+
+  footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px}
+  footer p{margin:0 0 6px}
+  footer b{color:var(--ink2);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">品牌视觉 · 人类视角版</p>
+    <h1>loxharness<small>一套视觉系统：色彩、标志、吉祥物、风格、令牌</small></h1>
+    <p class="claim">把一个真实任务交给它，它自己找路、自己干完，每一步你都看得见、查得到。</p>
+    <div class="meta">
+      <span>版本 brand-visual-human:v1.0</span>
+      <span>非门禁 · 不产生 FREEZE</span>
+      <span>对应专业版 brand-visual-baseline:v0.1-draft</span>
+      <span>2026-11-30 · Design</span>
+    </div>
+    <nav class="toc">
+      <a href="#p1"><b>1</b>品牌性格</a>
+      <a href="#p2"><b>2</b>色彩体系</a>
+      <a href="#p3"><b>3</b>Logo</a>
+      <a href="#p4"><b>4</b>吉祥物</a>
+      <a href="#p5"><b>5</b>设计风格</a>
+      <a href="#p6"><b>6</b>需要你拍板</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= 1 ================= -->
+<section id="p1">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>品牌性格：四个词，每个都能被验证</h2></div>
+    <p class="lede">性格词不是形容词装饰，是验收口径。每个词都写清"长什么样"，做不到就是没做到。这四词来自产品侧的品牌简报（brand-brief v0.1），是品牌层的正式定义。</p>
+
+    <div class="grid g2">
+      <div class="word">
+        <h4>可靠</h4><p class="en">Dependable</p>
+        <p>同一类信息永远出现在同一位置；状态不会莫名跳动；任何时候打开，页面都能回答"现在做到哪一步"。</p>
+      </div>
+      <div class="word">
+        <h4>透明</h4><p class="en">Transparent</p>
+        <p>关键动作能一层层展开到证据（时间、输入、产出）；"为什么这样"一键可达，不藏在二级页面。</p>
+      </div>
+      <div class="word">
+        <h4>主动</h4><p class="en">Proactive</p>
+        <p>"正在发生"比"已经完成"视觉更重；等你决定的事有唯一、可点击的入口，不会散在三个地方。</p>
+      </div>
+      <div class="word">
+        <h4>轻盈</h4><p class="en">Light</p>
+        <p>一屏只有一个主焦点；空的地方给引导不给空白；文案用短句，不用需要解释才懂的词。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>两套词别搞混（这是群里的一个疑问，这里说清）：</b><br>
+      「可靠 / 透明 / 主动 / 轻盈」＝ <b>品牌性格</b>，归产品侧定义，已定稿。<br>
+      「沉静精密 + 生长温度」＝ 我对<b>视觉风格</b>的一句话定位，说的是"看起来什么感觉"，不是性格词。<br>
+      两者不在同一层，不构成两套并行说法。专业版 §0 已于 2026-11-30 按此就地改写（v0.1-draft），冲突已消除。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="p2">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>色彩体系：每一块都是真实色值</h2></div>
+    <p class="lede">下面所有色块都是<b>实际会被用到的颜色本身</b>，不是示意。每块配一句人话、一个实测对比度和用途。对比度是"这行字在底色上够不够看清"的量化标准：正文要 ≥4.5:1，图标和边框要 ≥3:1。</p>
+    <span class="xref">专业版对应：brand-visual-baseline v0.1-draft §1 色彩体系（含 OKLCH 与完整令牌表）</span>
+
+    <h3>2.1 主色：青绿 #1F6F5C</h3>
+    <div class="grid g2" style="align-items:start">
+      <div class="swatch">
+        <div class="bar" style="background:#1F6F5C">
+          <span class="k">brand-500 · 主色</span>
+          <span class="v">#1F6F5C</span>
+        </div>
+        <div class="cap">白底上 <span class="pill pass">6.02:1 通过</span> 　可做正文、按钮底色、图标。</div>
+      </div>
+      <div>
+        <p><b>为什么是青绿而不是科技蓝：</b>harness 是"让力量变得可控、可查"的那套装备，不是仪表盘。青绿更接近装备、金属氧化层和植物的混合感；蓝色在 2026 年的软件里已经等同于"默认值"，等于没有品牌。</p>
+        <p><b>它能干什么：</b>白底上 6.02:1，正文、按钮、链接全都能用，一个颜色撑住主视觉。</p>
+        <p><b>它不能干什么：</b>放到深色底上只剩 3.2:1，<b>不够</b>。深色模式必须换成专门的浅青绿 #6DBB9F（8.52:1），不能直接沿用。</p>
+        <p class="note">深色底口径说明：专业版记录 3.49:1，本页按 #0A0F0C 复算为 3.21:1，差异来自暗底色取值，结论一致——暗色下不可沿用。</p>
+      </div>
+    </div>
+
+    <h3>2.2 中性灰阶：灰是页面的骨，不是装饰</h3>
+    <p style="font-size:14.5px;color:var(--ink2);max-width:70ch">整个界面 90% 的面积是灰。灰的深浅直接决定"什么能被读到"。下面这条色阶<b>只是示意深浅顺序</b>，正式取值以专业版令牌表为准。</p>
+    <div class="ramp" aria-hidden="true">
+      <div class="lt" style="background:#F7F9F8"><span>A</span></div>
+      <div class="lt" style="background:#EFF3F1"><span>B</span></div>
+      <div class="lt" style="background:#E3E8E5"><span>C</span></div>
+      <div class="lt" style="background:#D2D9D5"><span>D</span></div>
+      <div class="lt" style="background:#B4BEB9"><span>E</span></div>
+      <div class="lt" style="background:#93A09A"><span>F</span></div>
+      <div style="background:#6B7873"><span>G</span></div>
+      <div style="background:#4A5651"><span>H</span></div>
+      <div style="background:#2C3733"><span>I</span></div>
+      <div style="background:#12201B"><span>J</span></div>
+    </div>
+    <div class="graydemo">
+      <div><span style="color:#B4BEB9">这一行是浅灰写的 —— 白底只有 1.91:1</span><span class="pill fail">不能用</span></div>
+      <div><span style="color:#93A09A">这一行稍深一点 —— 白底 2.71:1</span><span class="pill fail">仍不能用</span></div>
+      <div><span style="color:#6B7873">这一行到深灰 —— 白底 4.61:1</span><span class="pill pass">可以写字</span></div>
+    </div>
+    <p class="note">规则一句话：<b>浅灰只能画线、铺底、做装饰；只要这行字承载信息，就必须是深灰。</b>灰阶具体取值见专业版令牌表。</p>
+
+    <h3>2.3 五个状态：颜色永远不是唯一线索</h3>
+    <p style="font-size:14.5px;color:var(--ink2);max-width:70ch">五个状态每个都是"<b>颜色 + 图标 + 文字</b>"三件套。哪怕完全看不到颜色（色弱、黑白打印、强光下），靠图标形状和文字也能分辨——这是 WCAG 1.4.1 的硬要求，也是把状态做对的最省力办法。</p>
+
+    <div class="grid g5" style="margin-top:18px">
+      <div class="state">
+        <div class="top" style="background:#1F7A4D">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+          成功
+        </div>
+        <div class="body"><div class="ct">#1F7A4D · 5.32:1</div>事情做完了，结果可以直接用。</div>
+      </div>
+      <div class="state">
+        <div class="top" style="background:#1B6FB5">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13.4 8A5.4 5.4 0 1 1 11.4 3.8"/><path d="M12.6 1.4v3h-3"/></svg>
+          进行中
+        </div>
+        <div class="body"><div class="ct">#1B6FB5 · 5.27:1</div>正在干，不用你管。只有这一种状态允许有动效。</div>
+      </div>
+      <div class="state">
+        <div class="top" style="background:#A65F00">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M8 2.3l6 11H2z"/><path d="M8 6.5v3.1" stroke-linecap="round"/><circle cx="8" cy="11.7" r=".95" fill="currentColor" stroke="none"/></svg>
+          风险
+        </div>
+        <div class="body"><div class="ct">#A65F00 · 4.93:1</div>还能继续，但可能会出问题，建议你看一眼。</div>
+      </div>
+      <div class="state">
+        <div class="top" style="background:#C0392B">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M4.1 4.1l7.8 7.8" stroke-linecap="round"/></svg>
+          阻塞
+        </div>
+        <div class="body"><div class="ct">#C0392B · 5.44:1</div>卡住了，必须有人动手——通常就是需要你回答。</div>
+      </div>
+      <div class="state unk">
+        <div class="top">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="6.1" stroke-dasharray="2.4 2.4"/><path d="M6.3 6.3a1.85 1.85 0 1 1 2.3 2.3c-.6.3-.6.9-.6 1.4"/><circle cx="8" cy="11.9" r=".85" fill="currentColor" stroke="none"/></svg>
+          待核对
+        </div>
+        <div class="body"><div class="ct">#6B4E9E · 6.54:1</div>数据还没有，或者对不上。<b>绝不当成 0%、绝不留空白。</b></div>
+      </div>
+    </div>
+    <p class="note">风险色是从 #B26A00 改过来的——那个值白底只有 4.24:1，没过正文门槛。改成 #A65F00 后 4.93:1，颜色肉眼几乎没差别，但合规了。这是实测改出来的，不是审美偏好。</p>
+
+    <h3>2.4 图表六色：亮度拉平，谁都不许抢戏</h3>
+    <p style="font-size:14.5px;color:var(--ink2);max-width:70ch">六种颜色的<b>亮度被刻意压到同一档</b>（相对亮度 0.139–0.168），所以柱状图里不会出现"某一根看起来更重要"。谁重要，由顺序和标注决定，不由颜色决定。</p>
+    <div class="viz" style="margin-top:16px">
+      <div class="c"><div class="b" style="background:#008165"></div><div class="t">#008165 · 4.85</div></div>
+      <div class="c"><div class="b" style="background:#306FAB"></div><div class="t">#306FAB · 5.27</div></div>
+      <div class="c"><div class="b" style="background:#7B59A1"></div><div class="t">#7B59A1 · 5.55</div></div>
+      <div class="c"><div class="b" style="background:#A44F42"></div><div class="t">#A44F42 · 5.56</div></div>
+      <div class="c"><div class="b" style="background:#866700"></div><div class="t">#866700 · 5.31</div></div>
+      <div class="c"><div class="b" style="background:#007E8B"></div><div class="t">#007E8B · 4.82</div></div>
+    </div>
+    <div class="bars" role="img" aria-label="六色等亮度柱状图示例">
+      <div class="col"><i style="height:52%;background:#008165"></i><b>任务</b></div>
+      <div class="col"><i style="height:74%;background:#306FAB"></i><b>评审</b></div>
+      <div class="col"><i style="height:38%;background:#7B59A1"></i><b>产物</b></div>
+      <div class="col"><i style="height:63%;background:#A44F42"></i><b>证据</b></div>
+      <div class="col"><i style="height:29%;background:#866700"></i><b>等待</b></div>
+      <div class="col"><i style="height:47%;background:#007E8B"></i><b>回溯</b></div>
+    </div>
+    <p class="note">六色都按白底实测过，4.82–5.56:1，做色块和标签文字都合格。图表必须带图例和直接标注，不能靠"看颜色猜"。上图为配色演示，非真实数据。</p>
+
+    <h3>2.5 暗色主题：不是把颜色反过来</h3>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="lightpanel">
+        <div style="font-size:12px;letter-spacing:.08em;color:var(--ink3);margin-bottom:12px">亮色</div>
+        <div style="font-size:15px;color:#12201B;margin-bottom:10px">底 #FFFFFF　面 #F6F8F7</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px">
+          <span class="pill" style="background:#1F7A4D;color:#fff;border:none">成功</span>
+          <span class="pill" style="background:#1B6FB5;color:#fff;border:none">进行</span>
+          <span class="pill" style="background:#A65F00;color:#fff;border:none">风险</span>
+          <span class="pill" style="background:#C0392B;color:#fff;border:none">阻塞</span>
+          <span class="pill" style="border:1px dashed #6B4E9E;color:#6B4E9E;background:#fff">待核对</span>
+        </div>
+      </div>
+      <div class="darkpanel">
+        <div style="font-size:12px;letter-spacing:.08em;color:#7E948C;margin-bottom:12px">暗色（独立取值，非反转）</div>
+        <div style="font-size:15px;color:#EAF2EE;margin-bottom:10px">底 #0A0F0C　面 #141D19　主色 #6DBB9F</div>
+        <div class="row">
+          <span class="chip2"><i class="dot" style="background:#5FD08F"></i>成功 8.94</span>
+          <span class="chip2"><i class="dot" style="background:#6FB6F0"></i>进行 7.89</span>
+          <span class="chip2"><i class="dot" style="background:#E8A33D"></i>风险 7.98</span>
+          <span class="chip2"><i class="dot" style="background:#F07A6B"></i>阻塞 6.31</span>
+          <span class="chip2" style="border-style:dashed"><i class="dot" style="background:#B89AE8"></i>待核 7.24</span>
+        </div>
+      </div>
+    </div>
+    <p class="note">暗色是一整套独立颜色（数字为该色在暗色面板 #141D19 上的对比度），不是把亮色反过来用。主色在暗色下换成 #6DBB9F，原来的 #1F6F5C 在暗底上不合格。</p>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="p3">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>Logo：三个方向，一个推荐</h2></div>
+    <p class="lede">下面三张图是<b>结构示意，不是最终稿</b>——线条粗细、比例、字标都还会再调。现在要你定的是"方向"，不是"像素"。</p>
+    <span class="xref">专业版对应：brand-visual-baseline v0.1-draft §2 Logo</span>
+
+    <div class="grid g3">
+
+      <div class="brandcard rec">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="tag rec">推荐</span>
+        </div>
+        <div class="logo-stage">
+          <svg class="big" width="96" height="96" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" aria-label="候选A 汇聚结 示意">
+            <path d="M5 13c13 0 15 19 27 19"/>
+            <path d="M5 32h27"/>
+            <path d="M5 51c13 0 15-19 27-19"/>
+            <path d="M32 32c12 0 14-19 27-19"/>
+            <path d="M32 32h27"/>
+            <path d="M32 32c12 0 14 19 27 19"/>
+            <circle cx="32" cy="32" r="4.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <div class="sizes">
+            <figure><svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M5 13c13 0 15 19 27 19"/><path d="M5 32h27"/><path d="M5 51c13 0 15-19 27-19"/><path d="M32 32c12 0 14-19 27-19"/><path d="M32 32h27"/><path d="M32 32c12 0 14 19 27 19"/><circle cx="32" cy="32" r="4.5" fill="currentColor" stroke="none"/></svg><figcaption>32px</figcaption></figure>
+            <figure><svg width="16" height="16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M8 16c11 0 13 16 24 16"/><path d="M8 32h24"/><path d="M8 48c11 0 13-16 24-16"/><path d="M32 32c11 0 13-16 24-16"/><path d="M32 32h24"/><path d="M32 32c11 0 13 16 24 16"/></svg><figcaption>16px 简化</figcaption></figure>
+          </div>
+        </div>
+        <h4>A · 汇聚结</h4>
+        <p class="why">三股线从左汇进中心，再从中心分发出去——<b>任务汇进来、拆开分给不同 Agent、结果再汇回一处</b>。中心那个实心点就是"唯一对话框"。</p>
+        <div class="inv" style="margin-bottom:12px">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="#EAF2EE" stroke-width="4.5" stroke-linecap="round"><path d="M5 13c13 0 15 19 27 19"/><path d="M5 32h27"/><path d="M5 51c13 0 15-19 27-19"/><path d="M32 32c12 0 14-19 27-19"/><path d="M32 32h27"/><path d="M32 32c12 0 14 19 27 19"/><circle cx="32" cy="32" r="4.5" fill="#EAF2EE" stroke="none"/></svg>
+          反白可用 · 单色可用
+        </div>
+        <p class="verdict"><b>推荐理由：</b>它是三个里唯一能把"分发 + 汇聚"讲清楚的形状，16px 简化版仍能看出六条臂和一个中心点，不糊。</p>
+      </div>
+
+      <div class="brandcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="tag drop">不推荐</span>
+        </div>
+        <div class="logo-stage">
+          <svg class="big" width="96" height="96" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" aria-label="候选B 双环 示意">
+            <circle cx="24" cy="32" r="17"/><circle cx="40" cy="32" r="17"/>
+          </svg>
+          <div class="sizes">
+            <figure><svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5"><circle cx="24" cy="32" r="17"/><circle cx="40" cy="32" r="17"/></svg><figcaption>32px</figcaption></figure>
+            <figure><svg width="16" height="16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="8"><circle cx="24" cy="32" r="17"/><circle cx="40" cy="32" r="17"/></svg><figcaption>16px 简化</figcaption></figure>
+          </div>
+        </div>
+        <h4>B · 双环</h4>
+        <p class="why">两个环相扣，对应"多级自循环"——循环套循环。</p>
+        <div class="inv" style="margin-bottom:12px">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="#EAF2EE" stroke-width="4.5"><circle cx="24" cy="32" r="17"/><circle cx="40" cy="32" r="17"/></svg>
+          反白可用 · 单色可用
+        </div>
+        <p class="verdict"><b>放弃理由：</b>双环是最通用的抽象图形（银行、婚庆、合作、浏览器扩展都在用），16px 下退化成两个圈，谁都像、谁都不像。<b>能被任何人用，就等于没被任何品牌占住。</b></p>
+      </div>
+
+      <div class="brandcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="tag drop">不推荐</span>
+        </div>
+        <div class="logo-stage">
+          <svg class="big" width="96" height="96" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-label="候选C 种芽 示意">
+            <path d="M32 52V32"/>
+            <path d="M32 36c-10 0-17-6-17-16 10 0 17 6 17 16z"/>
+            <path d="M32 32c0-9 7-15 16-15 0 9-7 15-16 15z"/>
+            <circle cx="32" cy="54" r="4" fill="currentColor" stroke="none"/>
+          </svg>
+          <div class="sizes">
+            <figure><svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52V32"/><path d="M32 36c-10 0-17-6-17-16 10 0 17 6 17 16z"/><path d="M32 32c0-9 7-15 16-15 0 9-7 15-16 15z"/><circle cx="32" cy="54" r="4" fill="currentColor" stroke="none"/></svg><figcaption>32px</figcaption></figure>
+            <figure><svg width="16" height="16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52V30"/><path d="M32 32c0-10 7-16 16-16 0 10-7 16-16 16z"/><circle cx="32" cy="54" r="5" fill="currentColor" stroke="none"/></svg><figcaption>16px 简化</figcaption></figure>
+          </div>
+        </div>
+        <h4>C · 种芽</h4>
+        <p class="why">一颗种子顶出两片叶，直接对应成长树"种子→发芽"。</p>
+        <div class="inv" style="margin-bottom:12px">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="#EAF2EE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52V32"/><path d="M32 36c-10 0-17-6-17-16 10 0 17 6 17 16z"/><path d="M32 32c0-9 7-15 16-15 0 9-7 15-16 15z"/><circle cx="32" cy="54" r="4" fill="#EAF2EE" stroke="none"/></svg>
+          反白可用 · 单色可用
+        </div>
+        <p class="verdict"><b>放弃理由：</b>把"种子→果实"的隐喻直接做进标志，等于向人承诺"这是个种树/成长打卡应用"，和 harness 的定位错位；而且违反已定规则——隐喻只能当叙事装饰，不能反向绑架结构。</p>
+      </div>
+
+    </div>
+    <p class="note">三个方向都验过：单色可用、反白可用、16px 有专门的简化版（线宽从 4.5 加到 7–8，去掉细节）。正式稿交付 SVG，附带 16/24/32/48/256 五档导出。</p>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="p4">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2>吉祥物：一个推荐，一个备选，也可以都不要</h2></div>
+    <p class="lede">吉祥物是这套系统里<b>最危险</b>的一块：做多了显得幼稚，削弱"我敢把正事交给它"的信任。所以先定三条铁律，再看两个候选。</p>
+    <span class="xref">专业版对应：brand-visual-baseline v0.1-draft §3 吉祥物</span>
+
+    <div class="callout" style="margin:0 0 26px;border-left-color:#A65F00;background:#FDF6EC;color:#5A3B0E">
+      <b>防幼稚化三条铁律（对任何候选都生效）：</b><br>
+      1. 只有两个特征点（眼睛），<b>没有嘴、没有四肢、没有表情包</b>；<br>
+      2. 单色可用，不许靠彩色渐变才好看；<br>
+      3. <b>绝不参与状态表达</b>——进度、风险、证据一律用图标和文字，吉祥物不负责传递任何信息。
+    </div>
+
+    <div class="grid g2">
+      <div class="brandcard rec">
+        <div style="margin-bottom:8px"><span class="tag rec">推荐</span></div>
+        <div style="display:flex;align-items:center;gap:26px;padding:14px 0 18px;color:var(--brand)">
+          <svg width="112" height="112" viewBox="0 0 96 96" fill="none" aria-label="吉祥物 小结 Knotty 示意">
+            <circle cx="48" cy="52" r="27" stroke="currentColor" stroke-width="5.5"/>
+            <path d="M27 42c14 8 28 8 42 0" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M29 63c13-7 25-7 38 0" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M72 32c8-5 12-11 11-18" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="41" cy="52" r="3.2" fill="currentColor"/>
+            <circle cx="55" cy="52" r="3.2" fill="currentColor"/>
+          </svg>
+          <div style="color:var(--ink2);font-size:13px;line-height:1.9">
+            <div>64px 上限使用</div>
+            <div style="color:var(--ink3)">单色 · 无嘴 · 无四肢</div>
+          </div>
+        </div>
+        <h4>小结 · Knotty</h4>
+        <p class="why">一团打了结的线，两个点是眼睛。<b>结＝把乱线理顺</b>，这正好是 harness 干的活。也接得上 harness 的字面意思（马具、绳索、线束）。</p>
+        <p class="why" style="margin-bottom:8px"><b>什么时候出现：</b>空态（还没有任务时）、首次引导、帮助面板、任务首次跑通时的克制庆祝。</p>
+        <p class="why"><b>什么时候绝对不出现：</b>状态标签旁、证据与评审页、错误与风险提示、任何需要你严肃判断的位置；不参与进度表达。</p>
+        <p class="verdict"><b>推荐理由：</b>"打结的线"与产品定位是同一个隐喻，且天然单色、天然克制，缩小到 24px 也不会糊。</p>
+      </div>
+
+      <div class="brandcard">
+        <div style="margin-bottom:8px"><span class="tag drop">备选</span></div>
+        <div style="display:flex;align-items:center;gap:26px;padding:14px 0 18px;color:var(--brand)">
+          <svg width="112" height="112" viewBox="0 0 96 96" fill="none" aria-label="吉祥物 芽点 示意">
+            <circle cx="48" cy="60" r="20" fill="currentColor"/>
+            <path d="M48 42V26" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M48 30c-10 0-16-6-16-14 10 0 16 6 16 14z" fill="currentColor" opacity=".55"/>
+            <path d="M48 26c0-8 6-13 15-13 0 8-6 13-15 13z" fill="currentColor" opacity=".85"/>
+            <circle cx="42" cy="58" r="2.8" fill="#fff"/>
+            <circle cx="54" cy="58" r="2.8" fill="#fff"/>
+          </svg>
+          <div style="color:var(--ink2);font-size:13px;line-height:1.9">
+            <div>64px 上限使用</div>
+            <div style="color:var(--ink3)">需要彩色才成立</div>
+          </div>
+        </div>
+        <h4>芽点</h4>
+        <p class="why">一颗带芽的圆点，对应成长树的起点"种子发芽"。</p>
+        <p class="why" style="margin-bottom:8px"><b>什么时候出现：</b>与小结相同。</p>
+        <p class="why"><b>风险：</b>与"种树/成长"意象绑得更死，容易把产品读成成长类应用；两片叶靠透明度区分，单色下会糊成一团。</p>
+        <p class="verdict"><b>结论：</b>可用但不推荐。若最终选了 Logo C，则必须配这个，不能再选小结——否则两套隐喻打架。</p>
+      </div>
+    </div>
+
+    <div class="decide" style="margin-top:18px">
+      <h4>第三个选项：先不要吉祥物</h4>
+      <p class="q">这不是敷衍选项，是有实际理由的。</p>
+      <p style="font-size:14px;color:var(--ink2);margin:0">本项目当前只有一位用户（你自己 dogfooding），品牌资产的实际收益要到"给别人用"时才显现。不要吉祥物的代价是：空态和引导页少一点温度；收益是：整套界面更硬、更专业，也不会有人问"这个卡通是什么"。<b>先不上，等真需要再补，也是完全站得住的判断。</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="p5">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">05</span><h2>设计风格：沉静精密 + 生长温度</h2></div>
+    <p class="lede"><b>一句话：</b>像一件校准过的仪器——线条、间距、数字都对齐到网格，只有颜色和圆角透出一点温度。不要炫技，要让人一眼信得过。</p>
+    <span class="xref">专业版对应：brand-visual-baseline v0.1-draft §4 设计风格</span>
+
+    <div class="grid g2">
+      <div class="rule">
+        <div class="n">规则 01</div>
+        <h4>字号只用六档，字重只用四档</h4>
+        <p>12 / 14 / 16 / 18 / 24 / 32px，字重 400 / 500 / 600 / 700（700 只给 32px 页面主标题）。没有第 13 种字号，也没有"看起来差不多"的 17px。数字一律等宽，一列数字上下必须对得齐。</p>
+      </div>
+      <div class="rule">
+        <div class="n">规则 02</div>
+        <h4>用描边，不用阴影堆</h4>
+        <p>卡片圆角 8–12px，控件 4–8px，描边 1px。不用渐变、不用大投影、不用玻璃拟态——那些是"设计感"的捷径，也是"廉价感"的捷径。</p>
+      </div>
+      <div class="rule">
+        <div class="n">规则 03</div>
+        <h4>4px 栅格，一屏一个焦点</h4>
+        <p>所有间距都是 4 的倍数。项目概览必须在一屏内装下，不靠滚动解决信息过多——装不下说明聚合层级错了，不是字号该变小。</p>
+      </div>
+      <div class="rule">
+        <div class="n">规则 04</div>
+        <h4>动效只做两件事：位移和透明度</h4>
+        <p>时长 120–200ms，只用于状态切换和出现。系统开启"减少动态效果"时全部关闭，包括"进行中"的旋转图标。动效永远不是信息载体。</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="tscale">
+        <div><span>32px</span><span style="font-size:32px;font-weight:700;line-height:1.2">页面主标题</span></div>
+        <div><span>24px</span><span style="font-size:24px;font-weight:600;line-height:1.25">区块标题</span></div>
+        <div><span>18px</span><span style="font-size:18px;font-weight:600;line-height:1.35">卡片标题</span></div>
+        <div><span>16px</span><span style="font-size:16px;line-height:1.5">正文，16px 是默认阅读尺寸</span></div>
+        <div><span>14px</span><span style="font-size:14px;line-height:1.5;color:var(--ink2)">次要说明与表格内容</span></div>
+        <div><span>12px</span><span style="font-size:12px;line-height:1.5;color:var(--ink3)">元信息、时间戳、标签</span></div>
+      </div>
+      <div class="radii">
+        <figure><div class="box" style="border-radius:4px"></div><figcaption>4px 控件</figcaption></figure>
+        <figure><div class="box" style="border-radius:8px"></div><figcaption>8px 小卡片</figcaption></figure>
+        <figure><div class="box" style="border-radius:12px"></div><figcaption>12px 卡片</figcaption></figure>
+        <figure><div class="box" style="border-radius:999px;width:74px"></div><figcaption>999px 标签</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>这套风格会不会牺牲信息密度？不会，因为品牌感来自"秩序"而不是"装饰"。</b><br>
+      没有装饰性大留白、没有插图背景、没有动效堆叠。所谓"设计感"全部由三件事提供：对齐、等宽数字、克制的颜色。所以概览页该密就密，该一屏装下就一屏装下——信息密度和品牌感在这里不打架。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="p6">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">06</span><h2>需要你拍板的事</h2></div>
+    <p class="lede">四件事，每件点一下就选中，页面底部会自动生成一句总结，复制发回群里即可。每件都标了推荐项，你可以直接按推荐走，也可以改。</p>
+
+    <div class="grid g2">
+
+      <div class="decide">
+        <h4>① Logo 用哪个方向</h4>
+        <p class="q">定的是方向，不是最终像素。定完我再出正式稿。</p>
+        <button class="opt" data-q="logo" data-v="A · 汇聚结" aria-pressed="false">A · 汇聚结<span class="rec-flag">推荐</span><span class="d">三股线汇入中心再分发，唯一能讲清"分发+汇聚"的形状</span></button>
+        <button class="opt" data-q="logo" data-v="B · 双环" aria-pressed="false">B · 双环<span class="d">循环套循环，但过于通用，16px 下失去识别</span></button>
+        <button class="opt" data-q="logo" data-v="C · 种芽" aria-pressed="false">C · 种芽<span class="d">种子发芽，但会把产品读成成长类应用</span></button>
+      </div>
+
+      <div class="decide">
+        <h4>② 吉祥物要不要、要哪个</h4>
+        <p class="q">三选一，包括"先不要"。</p>
+        <button class="opt" data-q="mascot" data-v="小结 Knotty" aria-pressed="false">小结 Knotty<span class="rec-flag">推荐</span><span class="d">一团打了结的线，结＝把乱线理顺；只在空态和引导出现</span></button>
+        <button class="opt" data-q="mascot" data-v="芽点" aria-pressed="false">芽点<span class="d">带芽的圆点，与种树意象绑得太死</span></button>
+        <button class="opt" data-q="mascot" data-v="先不要" aria-pressed="false">先不要<span class="d">界面更硬更专业，等真需要时再补</span></button>
+      </div>
+
+      <div class="decide">
+        <h4>③ 主色走哪条路线</h4>
+        <p class="q">这一项影响整套视觉，改起来成本最高，建议一次定死。</p>
+        <button class="opt" data-q="color" data-v="青绿 #1F6F5C" aria-pressed="false">青绿 #1F6F5C<span class="rec-flag">推荐</span><span class="d">白底 6.02:1；像装备和植物，不像仪表盘</span></button>
+        <button class="opt" data-q="color" data-v="通用科技蓝" aria-pressed="false">通用科技蓝<span class="d">认知成本最低，但也最没有品牌；选定后全部色值需重新实测</span></button>
+      </div>
+
+      <div class="decide">
+        <h4>④ 那句定位语要不要对外用</h4>
+        <p class="q">"把一个真实任务交给它，它自己找路、自己干完，每一步你都看得见、查得到。"</p>
+        <button class="opt" data-q="claim" data-v="对外使用" aria-pressed="false">对外使用<span class="rec-flag">推荐</span><span class="d">做首页第一句和字标旁的一句话说明</span></button>
+        <button class="opt" data-q="claim" data-v="只做内部表述" aria-pressed="false">只做内部表述<span class="d">不进界面，避免过早对外承诺</span></button>
+        <button class="opt" data-q="claim" data-v="要改措辞" aria-pressed="false">方向对但要改措辞<span class="d">我按你的意见重写 3 版</span></button>
+      </div>
+
+    </div>
+
+    <div class="summary">
+      <h5>你的选择</h5>
+      <pre id="picks">还没选。点上面的选项，这里会出现一句话总结。</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>版本</b>　brand-visual-human:v1.0　·　2026-11-30　·　作者：Design（lox设计）</p>
+    <p><b>认领声明</b>　本页由 Design（lox设计）正式署名认领为个人交付，覆盖并取代此前任何同路径草稿（含协调员上一轮已声明作废的版本）。内容经与专业版 brand-visual-baseline v0.1-draft 逐项复核一致：性格词四词、吉祥物 64px 上限、字重四档均已对齐。</p>
+    <p><b>性质</b>　品牌视觉基线的人类视角版，非冻结真源，非门禁轮次，不产生 FREEZE。</p>
+    <p><b>对应专业版</b>　docs/standards/brand-visual-baseline.md（brand-visual-baseline:v0.1-draft）——数值、令牌、OKLCH 以专业版为准，本页只做转译。</p>
+    <p><b>未验证项</b>　① 对比度为 sRGB 计算值，未经真实显示器与色觉模拟复核，待 G5 QA 复核；② Logo 与吉祥物均为结构示意，SVG 正式稿与 16px 缩略图未产出；③ 品牌性格四词已按 brand-brief v0.1 与专业版对齐（专业版 §0 于 2026-11-30 修订）；④ 组件库选型归前端与 G3，本页只提令牌能力要求。</p>
+    <p style="margin-top:14px;color:#93A09A">本文档内的色块颜色即真实取值；灰阶色带为深浅示意，非令牌取值。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var labels = {logo:'Logo', mascot:'吉祥物', color:'主色', claim:'口号'};
+  var order = ['logo','mascot','color','claim'];
+  var picked = {};
+
+  document.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var q = btn.dataset.q;
+      document.querySelectorAll('.opt[data-q="' + q + '"]').forEach(function(o){
+        o.classList.remove('sel');
+        o.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('sel');
+      btn.setAttribute('aria-pressed','true');
+      picked[q] = btn.dataset.v;
+      render();
+    });
+  });
+
+  function render(){
+    var el = document.getElementById('picks');
+    var lines = [];
+    order.forEach(function(k){
+      if (picked[k]) lines.push(labels[k] + '：' + picked[k]);
+    });
+    el.textContent = lines.length
+      ? lines.join('\n') + '\n\n（以上为 Design 品牌视觉基线 v1.0 的拍板结果）'
+      : '还没选。点上面的选项，这里会出现一句话总结。';
+  }
+})();
+</script>
+
+</body>
+</html>

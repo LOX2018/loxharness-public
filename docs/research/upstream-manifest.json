@@ -1,0 +1,93 @@
+{
+  "repositories": [
+    {
+      "repository": "bytedance/deer-flow",
+      "commit": "75e4c790299fc3148c89ff6a3ce49d427c8285fd",
+      "files": [
+        {
+          "path": "docs/guide/projects.md",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/docs/guide/projects.md",
+          "sha256": "70f93a267f7653cdcfe6c2d51d8fe175686f2da820e95669121746e6f3c4ba1b",
+          "bytes": 8670
+        },
+        {
+          "path": "docs/guide/subagents.md",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/docs/guide/subagents.md",
+          "sha256": "5b2691facd7ec02404713251e4628f49273e913adf108ef68c9326e5b2ae24a8",
+          "bytes": 39808
+        },
+        {
+          "path": "docs/guide/api-and-client.md",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/docs/guide/api-and-client.md",
+          "sha256": "a3fa490c7011a02ad248a904c9590275eb9ded008d19ad291a98bf63d2fdbfc7",
+          "bytes": 9976
+        },
+        {
+          "path": "docs/guide/observability.md",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/docs/guide/observability.md",
+          "sha256": "e7837b65e0b7462d1dcf4c8e9edecfffcdfbc655876f18d2525c090eaa6c20ff",
+          "bytes": 6279
+        },
+        {
+          "path": "examples/deerflow-extension-agent-teams/README.md",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/examples/deerflow-extension-agent-teams/README.md",
+          "sha256": "f63d30d83ded9ac0f05b4c5e7ad1573e0e8cf32a105d197f3f04b718fd40e3b9",
+          "bytes": 28132
+        },
+        {
+          "path": "backend/docs/API.md",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/backend/docs/API.md",
+          "sha256": "6958392dac7476d027205cb4d70f69445ca96fc8ea47aec47d9b0a963e3a7376",
+          "bytes": 109640
+        },
+        {
+          "path": "backend/pyproject.toml",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/backend/pyproject.toml",
+          "sha256": "c7a5cc17351472d802d44d907a3a26abcf59b44c4aa452f748ae207da560b11a",
+          "bytes": 5757
+        },
+        {
+          "path": "Install.md",
+          "url": "https://raw.githubusercontent.com/bytedance/deer-flow/75e4c790299fc3148c89ff6a3ce49d427c8285fd/Install.md",
+          "sha256": "4d84cda8985620d76d12449cfd2276cef66f6fd9d797079310f8c0febb4937cb",
+          "bytes": 4706
+        }
+      ]
+    },
+    {
+      "repository": "deer-flow/llm-space",
+      "commit": "342c9f5761f969247e971eb36317aadf0bcc9daf",
+      "files": [
+        {
+          "path": "docs/core-concepts.md",
+          "url": "https://raw.githubusercontent.com/deer-flow/llm-space/342c9f5761f969247e971eb36317aadf0bcc9daf/docs/core-concepts.md",
+          "sha256": "92ef55e98d2e5f48869cd21348ff68f12cd65d7585dd3fd854d92d5a2795d752",
+          "bytes": 13771
+        },
+        {
+          "path": "package.json",
+          "url": "https://raw.githubusercontent.com/deer-flow/llm-space/342c9f5761f969247e971eb36317aadf0bcc9daf/package.json",
+          "sha256": "550a9cb6f4eb6c590d5fab840c2c64b9e35cd10026490d0d8cbab8919398fb49",
+          "bytes": 3113
+        },
+        {
+          "path": "apps/web/package.json",
+          "url": "https://raw.githubusercontent.com/deer-flow/llm-space/342c9f5761f969247e971eb36317aadf0bcc9daf/apps/web/package.json",
+          "sha256": "a59a1bd7ddaa9f774325d2bf16e0e199c4b4736b0168f4040f76ef7d86889be2",
+          "bytes": 1066
+        },
+        {
+          "path": "apps/server/package.json",
+          "url": "https://raw.githubusercontent.com/deer-flow/llm-space/342c9f5761f969247e971eb36317aadf0bcc9daf/apps/server/package.json",
+          "sha256": "752cef229b4d2b7ec7707cf0a5a44ad4555793e489f7e219f5c63636a71a955a",
+          "bytes": 373
+        },
+        {
+          "path": "apps/server/README.md",
+          "url": "https://raw.githubusercontent.com/deer-flow/llm-space/342c9f5761f969247e971eb36317aadf0bcc9daf/apps/server/README.md",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    }
+  ]
+}

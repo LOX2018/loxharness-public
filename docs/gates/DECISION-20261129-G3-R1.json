@@ -1,0 +1,207 @@
+{
+  "msg_id": "DECISION-20261129-G3-R1",
+  "type": "DECISION",
+  "project": "loxharness",
+  "workspace_root": "D:\\文档\\编程\\loxharness",
+  "phase": "G3",
+  "gate_name": "技术方案（方向级 R1）",
+  "round_no": 1,
+  "max_rounds": 6,
+  "change_request": "CHANGE-20261129-002",
+  "status": "decided_pending_ow",
+  "status_note": "G3 R1 方向性决议已成文，五方输入合规。本决议不构成 FREEZE，不作为编码依据；是否进入 G4 由 OW 裁决。",
+  "decision_owner": "Arch_Agent",
+  "co_owners": ["PM_Agent"],
+  "decision_owner_review": "ARCH-AGENT-20261129-G3-DECISION-R1-REVIEW-001（approve，14:13:06）+ ARCH-AGENT-20261129-G3-DECISION-VERIFY-001（approve，14:15:06）",
+  "created_at": "2026-11-29T14:20:00+08:00",
+  "created_by": "Coordinator_Agent",
+  "supersedes": "DECISION-DRAFT-20261129-G3-R1",
+  "inputs": {
+    "compliant": [
+      "PM-20261129-GO-R1-001",
+      "ARCH-AGENT-20261129-G3-R1-GO-001",
+      "BE-20261129-G3-R1-GO-001",
+      "FE-20261129-GO-R1-003"
+    ],
+    "design": ["DESIGN-20261129-G3-R1-GO-001", "DESIGN-20261129-G3-R1-GO-002"],
+    "evidence": [
+      "ARCH-AGENT-20261129-GO-EVIDENCE-001",
+      "ARCH-AGENT-20261129-GO-EVIDENCE-002",
+      "ARCH-AGENT-20261129-GO-EVIDENCE-003"
+    ],
+    "reviews": [
+      "ARCH-AGENT-20261129-G3-DRAFT-RESPONSE-001",
+      "BE-20261129-G3-SKELETON-REVIEW-001",
+      "ARCH-AGENT-20261129-G3-COORD024-ACK-001"
+    ],
+    "absent": ["QA_Agent", "SRE_Agent"],
+    "absent_note": "QA/SRE 不在群；其条件由 PM+Arch（QA）、BE+Arch（SRE）临时承接，待 OW 决定是否拉入。"
+  },
+  "decisions": [
+    {
+      "id": "K1",
+      "statement": "语言分层：Go 为 harness 核心/控制面；TypeScript 为前端与 CLI；Rust 为沙箱/数据面；Python 退居领域脚本、评测与 p1/ 离线资产。",
+      "status": "decided"
+    },
+    {
+      "id": "K2",
+      "statement": "Go 核心只承载运行时不变量：TaskGraph、StateMachine、ExecutionLoop、ToolGateway、ModelGateway、APIGateway、IsolationBoundary、EventBus/Outbox、ExtensionRegistry；领域规则（评审判定、成长树语义、体验入口）走扩展点，不写入 Go 核心。骨架落包为 11 个：pkg/gateway、internal/taskgraph、internal/statemachine、internal/execution、internal/middleware、internal/tools、internal/model、internal/sandbox、internal/eventbus、internal/extension、internal/config；其中 middleware/config 为落实 C4 与可测试性拆出，不新增核心职责。K2 九类为职责真源，11 包为工程落包，映射见骨架 §1.0，G3 R2 写入 ADR-005。",
+      "status": "decided_pending_naming",
+      "landed_in": "docs/gates/G3-C1-C4-arch-skeleton-draft.md §1.0"
+    },
+    {
+      "id": "K3",
+      "statement": "权威状态/事件/证据模型以 DECISIONS v0.3 为准（project_id、EventKind、证据分级、四级验收）；主流 harness 的 thread/state/artifact 仅作映射来源，不反向定义本项目模型。",
+      "status": "decided"
+    },
+    {
+      "id": "K4",
+      "statement": "跨语言契约由 Go 核心统一定义：HTTP 命令 API、SSE envelope、工具 schema、Rust 能力 API、模型网关、评测导出；G4 冻结。",
+      "status": "decided"
+    },
+    {
+      "id": "K5",
+      "statement": "PostgreSQL 只由 Go repository 边界访问；TS/Rust 不直连主库；保留 RLS + 应用层 project 校验 + 连接池上下文 RESET 三层纵深防御；事件序号分配、事务边界、旧 worker fencing 由 Go 统一入口实现。",
+      "status": "decided"
+    },
+    {
+      "id": "K6",
+      "statement": "Rust 暴露 capability-level API（execute/result/cancel/health）；Go 经 adapter 做策略审计、授权与结果核对，禁止直连沙箱内部；上游超时统一进入 reconciling，仅 proven_absent 或等价语义可重派。",
+      "status": "decided_pending_schema",
+      "pending": "proven_absent 判定条件与状态转移在 G4 写成 schema"
+    },
+    {
+      "id": "K7",
+      "statement": "p1/ 仅作事件语义、投影规则、负向回归用例与离线评测 oracle；不复用 SQLite/单连接/裸事件写入；须列 p1→Go/测试资产迁移表。",
+      "status": "decided"
+    },
+    {
+      "id": "K8",
+      "statement": "v1 交互范围：单一对话框为主入口；不做看板/完整成长树主视图；保留只读九问抽屉与原始记录入口；原始记录入口须支持事件级下钻，满足“任意节点两次点击内到原始记录”。",
+      "status": "decided_pending_pm_g1",
+      "pending": "PM 在 G1 需求条目表固化"
+    },
+    {
+      "id": "K9",
+      "statement": "证据分级 E0–E5 与隔离级别 L0–L3 是两个不同维度，不得合并或废弃任一命名；E0（模型自述）不作为完成证明；L0 为逻辑隔离，L1/L2 为更强隔离，UI 须明示当前级别。",
+      "status": "decided"
+    },
+    {
+      "id": "K10",
+      "statement": "外部证据口径：DeerFlow（bytedance/deer-flow，MIT，e56ae94）为分层/接口语义一级参照；deer-flow-go（try2learn/deer-flow-go，无 LICENSE、单 commit、2 stars）仅反例；goclaw（nextlevelbuilder/goclaw，CC BY-NC 4.0）仅概念参考、禁止复制。未发现成熟的 DeerFlow Go 版，Go 核心为自研选型。",
+      "status": "decided",
+      "evidence_sha256": {
+        "deerflow_architecture_md": "1d726e92bd0241fde81b3be0da8a272ca78b22d946c85585657b61729f157c95",
+        "deerflow_go_claude_md": "8e77dc610e501750e8ce62f7fc3693955881e28c505e9b305089ab61de4225f8"
+      }
+    },
+    {
+      "id": "K11",
+      "statement": "本轮只接受方向，不 FREEZE、不改 DECISIONS v0.3 内容、不进入编码；Go 核心须与 D-06/D-07/D-17/D-22 及 ADR-004 对齐后由 OW 裁决升版。",
+      "status": "decided"
+    },
+    {
+      "id": "K12",
+      "statement": "AuditGate 包裹 Guardrail：审计层位于工具调用外层并贯穿全钩子，Guardrail 拒绝也写 deny+reason，字段至少含 decision/reason/tool/actor/attempt_id/policy_version/timestamp（有回执加 receipt_hash）；Audit 失败按 fail-closed 处理，但不得伪造业务完成。",
+      "status": "decided",
+      "landed_in": "docs/gates/G3-C1-C4-arch-skeleton-draft.md §2.2（含审计字段约定与 fail-closed 表述）"
+    },
+    {
+      "id": "K13",
+      "statement": "EventBus 为 Go 内 repository+publisher，不独立持库；DomainCommand 在单个 PostgreSQL 短事务内写业务状态、Event(project_sequence) 与 Outbox，提交后才发布 SSE/NOTIFY；project_sequence 仅由 EventRepository.Append 单点分配；proven_absent 仅由 Rust 明确返回，Go 不得由超时推导。",
+      "status": "decided_pending_schema",
+      "pending": "G4 写成事件/命令 schema 与状态转移"
+    }
+  ],
+  "corrections": [
+    {
+      "target": "Design C5",
+      "issue": "将 E0–E5 与 L0–L3 视为同一证据分级并主张废弃 L0–L3",
+      "resolution": "两者分属证据分级与隔离级别，保留双轨命名"
+    },
+    {
+      "target": "FE 输入",
+      "issue": "以 D-08（Python 核心 + React 前端）为唯一锚点",
+      "resolution": "D-08 的 Python 核心部分已被 CHANGE-20261129-002 废止；仅 React 前端部分存续"
+    },
+    {
+      "target": "Arch GO-EVIDENCE-001",
+      "issue": "将 try2learn/deer-flow-go 误标为 GoClaw，并作为 Go 分层参考",
+      "resolution": "GO-EVIDENCE-002/003 已撤回；deer-flow-go 仅反例，GoClaw 另指 nextlevelbuilder/goclaw"
+    },
+    {
+      "target": "FE-20261129-GO-R1-002",
+      "issue": "重交内容为 Coordinator 消息副本，非 FE 自身输入",
+      "resolution": "记不合规；FE-…-R1-003 已按模板合规重交"
+    }
+  ],
+  "conditions": [
+    {"id": "C1", "item": "Go 核心组件边界表（9 类核心职责 + 扩展点；骨架细化为 11 包），不实现领域规则", "owner": "Arch+BE", "due_gate": "G3 R2", "status": "in_progress_skeleton_delivered"},
+    {"id": "C2", "item": "跨语言契约清单（HTTP/SSE/工具 schema/沙箱 API/模型网关/评测导出）", "owner": "Arch+FE+BE", "due_gate": "G4", "status": "accepted"},
+    {"id": "C3", "item": "主流 harness 概念映射（thread→会话、project→隔离单元、artifact→版本+hash、todo→WorkItem、subagent→受控角色）", "owner": "Arch+PM", "due_gate": "G1", "status": "accepted"},
+    {"id": "C4", "item": "单向依赖 + middleware 管道；harness/app 分层；禁止循环依赖", "owner": "Arch+BE", "due_gate": "G3 R2", "status": "in_progress_skeleton_delivered"},
+    {"id": "C5", "item": "Go 决策隔离、Rust 执行；模型/工具先经 Go 策略审计再入沙箱", "owner": "Arch+BE", "due_gate": "G5", "status": "accepted"},
+    {"id": "C6", "item": "p1/ 仅离线参考/评测；p1→Go/测试资产迁移表", "owner": "Arch+BE", "due_gate": "G3", "status": "accepted"},
+    {"id": "C7", "item": "P1–P3 验收基线重建（语言分层变更后）", "owner": "PM+Arch+BE", "due_gate": "G3/G5", "status": "accepted"},
+    {"id": "C8", "item": "工期重估（Go 核心自研 + 跨语言契约）", "owner": "PM+Arch+BE", "due_gate": "G3 R2", "status": "accepted"},
+    {"id": "C9", "item": "DECISIONS v0.4 + ADR-005（四层语言映射与 Go 核心边界）", "owner": "Arch+Coordinator", "due_gate": "OW 裁决后", "status": "accepted"},
+    {"id": "C10", "item": "SRE 待实测清单：本机 PG 容量、连接池规模、事件表增长与归档、迁移 runbook、备份恢复演练", "owner": "BE+Arch（临时承接）", "due_gate": "G5", "status": "accepted_pending_sre"},
+    {"id": "C11", "item": "QA 待补：证据可机械判定、回归验收", "owner": "PM+Arch（临时承接）", "due_gate": "G5", "status": "accepted_pending_qa"},
+    {"id": "C12", "item": "事件级下钻契约：最小字段集、两次点击验收路径、未知字段语义", "owner": "Arch+BE+Design", "due_gate": "G4", "status": "accepted"}
+  ],
+  "deliverables": [
+    {
+      "path": "docs/gates/G3-C1-C4-arch-skeleton-draft.md",
+      "msg_id": "ARCH-AGENT-20261129-G3-C1C4-SKELETON-001",
+      "status": "draft_unfrozen_not_truth",
+      "content": "11 个组件边界、单向依赖链、12 层 middleware 管道、跨语言边界、审计字段约定",
+      "pending": [
+        "BE 补齐包/接口签名与 DI 方式",
+        "middleware 错误传播、超时与降级",
+        "eventbus 与 PostgreSQL 短事务/outbox 边界",
+        "Rust 能力 API 版本协商与失败语义"
+      ]
+    }
+  ],
+  "r2_technical_re_review": {
+    "status": "complete",
+    "inputs": ["FE-20261129-GO-R1-004", "BE-20261129-G3-R2-TECH-REVIEW-001", "PM-20261129-G3-R2-TECH-001", "DESIGN-20261129-G3-R2-001", "ARCH-AGENT-20261129-G3-R2-TECH-REVIEW-001"],
+    "pending": [],
+    "team_conclusion": "Go 核心是有退出条件的工程赌注，不是外部成熟框架验证过的路线；outbox 非 exactly-once；L0 逻辑隔离须 UI 明示。技术责任归 Agent 团队，不转嫁 OW。",
+    "freeze_blockers_if_unclosed": [
+      "durability 退出条件未写入 G4/G5 验收",
+      "outbox 幂等/重投/reconciling/lease fencing 未写成 schema",
+      "Rust ProvenAbsent 与 timeout→reconciling 未完成状态转移定义",
+      "PM RA-01～RA-07 / C1–C8 未闭环"
+    ],
+    "note": "R2 五方输入齐（FE/BE/PM/Design/Arch），结论待汇总交 OW；本轮不更改 status，不 FREEZE、不编码；R2 结论作为 OW 裁决与后续 DECISIONS v0.4/ADR-005 的输入。"
+  },
+  "open_items": [
+    "OW 裁决是否进入 G4；未裁决前不 FREEZE、不编码",
+    "OW 决定是否将 QA/SRE 拉入群；未拉入则维持临时承接",
+    "BE 补齐余 4 项（包/接口签名与 DI、middleware 错误传播与超时、eventbus/outbox 边界、Rust 版本协商与失败语义）；Arch+BE 在 G3 R2 收敛",
+    "G3 R2 将 9 类↔11 包映射写入 ADR-005",
+    "PM 在 G1 固化 v1 交互范围（K8）",
+    "Design Q1–Q3 的事件下钻字段集、两次点击验收路径、未知字段语义在 G4 固化",
+    "proven_absent 判定条件与 reconciling 状态转移（G4）",
+    "P1–P3 验收基线重建与工期重估",
+    "DECISIONS v0.4 与 ADR-005 起草（OW 裁决后）",
+    "FE 的 questions 归一化为逐条问题（G4 前）"
+  ],
+  "risks": [
+    "无成熟 DeerFlow Go 版可照搬，Go 核心为自研；外部成熟 harness 以 Python/TS 为主，Go 路线须视为有退出条件的工程赌注，并在 G4/G5 前以 durability/恢复对账/跨语言契约指标复核，否则退回 Python/TS 主流框架路线",
+    "QA/SRE 不在群，证据机械判定与容量/迁移责任为临时承接，存在复核缺口",
+    "Go 重写可能把旧 Python 原型的边界问题换语言重演；C1/C4 未落地前不得编码",
+    "goclaw 为 CC BY-NC 4.0，禁止复制；deer-flow-go 无许可证，禁止复制",
+    "outbox 只避免双写，不提供 exactly-once；必须有幂等键、重投、reconciling 与 lease fencing 证据",
+    "L0 逻辑隔离不等于 OS 级强隔离；Windows 本机尤其须在 UI 明示，不得模糊",
+    "技术选型责任归 Agent 团队；OW 只提供需求与创意，不得把技术背书转嫁给 OW（OW 2026-11-29 15:54 铁律）"
+  ],
+  "ow_decision_required": [
+    "是否批准 G3 R1 方向并进入 G4（契约冻结轮）",
+    "是否将 QA/SRE 拉入群",
+    "是否同意 DECISIONS v0.4 / ADR-005 按本决议起草"
+  ],
+  "next_action": "提交 OW 裁决。OW 批准前不 FREEZE、不编码、不改 DECISIONS v0.3。",
+  "deadline": "2026-11-29T18:00:00+08:00"
+}

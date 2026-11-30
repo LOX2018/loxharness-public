@@ -1,0 +1,133 @@
+{
+  "project": "loxharness",
+  "workspace_root": "D:\\文档\\编程\\loxharness",
+  "gate": "G3",
+  "gate_name": "技术方案（预审 / pre-review）",
+  "status": "decision_pending_ow",
+  "status_note": "R1 在 OW 语言分层指令（CHANGE-20261129-002）下完成，五方输入合规，决议见 DECISION-20261129-G3-R1.json（decided_pending_ow，未 FREEZE）。注意：G0 记录仍为 reset_pending，G3 的正式开启前提未按常规闭环，需 OW 一并裁决。",
+  "created_at": "2026-11-29T04:10:00+08:00",
+  "created_by": "Coordinator_Agent",
+  "review_request": {
+    "msg_id": "REVIEW-20261129-G3-R1",
+    "type": "REVIEW_REQUEST",
+    "round_no": 1,
+    "max_rounds": 6,
+    "deadline": "2026-11-29T20:00:00+08:00",
+    "to_agents": [
+      "PM_Agent",
+      "Design_Agent",
+      "Arch_Agent",
+      "FE_Agent",
+      "BE_Agent",
+      "QA_Agent",
+      "SRE_Agent"
+    ]
+  },
+  "documents": [
+    {
+      "path": "docs/project-architecture.md",
+      "version": "arch:v1.0-draft-2026-11-29",
+      "sha256": "63f46d6f3ea420cb810224a6badc9ec743cf4cf5d7c600dc33e33fee6fff502a",
+      "role": "主评审对象：架构基线草案"
+    },
+    {
+      "path": "docs/ADR/ADR-004-database-postgresql.md",
+      "version": "adr-004:accepted-2026-11-29",
+      "sha256": "0aab537c69f5a345ee05eacac4388f1631c0bae2ff2e493c0e0609c0f1e04177",
+      "role": "约束文档：PostgreSQL 正式主库"
+    },
+    {
+      "path": "docs/superpowers/DECISIONS.md",
+      "version": "decisions:v0.3",
+      "sha256": "9352929de7d9cd12f7988fdd632060803073ec1474e91a54df9d90ad42d27334",
+      "role": "权威基线：只读对照，不作为本轮修改对象"
+    },
+    {
+      "path": "AGENTS.md",
+      "version": "agents:v1.0-2026-11-29",
+      "sha256": "aba86daae463665f0da586a8d3168d94843aec1f95c3916cca8474f8f0863ed0",
+      "role": "开发约定标准：约束评审结论的可实施性"
+    }
+  ],
+  "preconditions": [
+    "G0 需求进入：无合规 AGENT_INPUT 记录，待补录",
+    "G1 需求澄清：无合规 DECISION 记录，待补录",
+    "G2 原型评审：无 docs/prototype 与可点击原型，待产出"
+  ],
+  "open_questions": [
+    "Q1 模块边界与依赖方向（§3）是否可实现且无循环依赖；p1/ 复用路径",
+    "Q2 project_sequence 行锁分配、快照一致性、LISTEN/NOTIFY 补读的吞吐与死锁风险",
+    "Q3 外部调用 reconciling 判定、magpie 组级不可用、model.degraded 事件是否完备",
+    "Q4 §9 两条阻断 + 六条高危问题的修复顺序与回归验收",
+    "Q5 SQLite→PostgreSQL 迁移的回滚、旧 ID/游标映射、失败隔离",
+    "Q6 RLS + 应用授权 + 连接池上下文清理 + L0 隔离边界",
+    "Q7 本机 PostgreSQL 资源占用、连接池规模、事件表增长与归档",
+    "Q8 complete/approved/accepted/released 四级证据的可机械判定性",
+    "Q9 与 DECISIONS v0.3 的一致性（D-06 执行框架、D-20/ADR-003/ADR-004 记忆口径）",
+    "Q10 docs/superpowers 与协议标准目录的映射与迁移方式"
+  ],
+  "pre_review_inputs": [
+    {
+      "msg_id": "ARCH-AGENT-20261129-G3-R1-001",
+      "from_agent": "Arch_Agent",
+      "received_at": "2026-11-29T04:01:16+08:00",
+      "stance": "conditional",
+      "counted_in_rounds": false,
+      "summary": "架构基线与 PostgreSQL 主库方向总体可行，仅作 G3 预审草案；Q1/Q3/Q4/Q5/Q8/Q9 未闭环，Q2/Q6/Q7 需实测或 SRE 数据；不得 FREEZE 或放行编码。",
+      "conditions": [
+        "C1（Q1）补现行代码到目标模块的迁移表，接口/依赖方向测试证明无循环依赖；Arch+BE；G4 前",
+        "C2（Q2/Q6/Q8）project_sequence、快照游标、连接池项目上下文、四级验收判定写成命令/存储契约，附并发与负向回归；Arch+BE+QA；G4 前",
+        "C3（Q3）补 magpie 组级健康检查、model.degraded 事件 schema、quota 观测缺失/credits 护栏与 reconciling 状态转移图；Arch+BE+SRE；G5 前",
+        "C4（Q4）§9 八项逐项给出修复顺序、责任人、回归场景；两条阻断须 P1 修复验证；Arch+BE+QA；G6 前",
+        "C5（Q5）SQLite→PostgreSQL 迁移 runbook：备份、只读预检、ID/游标映射、重复导入幂等、失败隔离、切换后回退；SRE+Arch；G5 前",
+        "C6（Q7）本机 PostgreSQL 资源/连接池/事件增长/归档/备份恢复实测数据；SRE；G5 前",
+        "C7（Q9）统一执行框架重评、自研为草案、SQLite 仅原型、Graphiti 不接的口径；Arch+Coordinator；下一轮",
+        "C8（Q10）docs/superpowers 到协议标准目录的映射/迁移 CHANGE_REQUEST；Coordinator+Arch；G4 前"
+      ],
+      "questions": [
+        "Q2 是否所有 project_sequence 写者必须经同一领域命令入口；快照用 Repeatable Read 还是显式快照 token；applied_cursor 如何暴露",
+        "Q4 §9 八项修复是本轮 G3 方案产出还是另行立项；责任人/回归/完成定义",
+        "Q5 切换后新写入的回退策略由谁设计",
+        "Q7 本机 PostgreSQL 资源与容量基线由 SRE 提供还是记为未验证"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round_no": 1,
+      "max_rounds": 6,
+      "status": "decision_pending_ow",
+      "inputs": [
+        "PM-20261129-GO-R1-001",
+        "ARCH-AGENT-20261129-G3-R1-GO-001",
+        "BE-20261129-G3-R1-GO-001",
+        "FE-20261129-GO-R1-003",
+        "DESIGN-20261129-G3-R1-GO-001",
+        "DESIGN-20261129-G3-R1-GO-002"
+      ],
+      "abstain": [],
+      "output": "docs/gates/DECISION-20261129-G3-R1.json",
+      "open_items": [
+        "OW 裁决是否进入 G4、QA/SRE 是否入群、是否起草 DECISIONS v0.4/ADR-005",
+        "BE 余 4 项 G3 R2 收敛",
+        "9 类↔11 包命名统一",
+        "PM 在 G1 固化 K8"
+      ]
+    },
+    {
+      "round_no": 2,
+      "max_rounds": 6,
+      "status": "technical_re_review_in_progress",
+      "scope": "OW 铁律：技术责任归 Agent 团队；复核 Go 自研合理性、外部成熟 harness、durability/退出条件、outbox 非 exactly-once、隔离与 UI 明示",
+      "inputs": ["FE-20261129-GO-R1-004", "BE-20261129-G3-R2-TECH-REVIEW-001", "PM-20261129-G3-R2-TECH-001", "DESIGN-20261129-G3-R2-001", "ARCH-AGENT-20261129-G3-R2-TECH-REVIEW-001"],
+      "abstain": [],
+      "open_items": [
+        "Arch+BE：主流框架采纳/不采纳理由表、Go 自研退出条件、outbox 非 exactly-once 证据、Rust ProvenAbsent/reconciling",
+        "Design+FE：L0–L3 隔离 UI 明示、事件级下钻两次点击、九问抽屉；统一使用 L0–L3 命名",
+        "PM：纳入需求与验收条目、工期重估、QA/SRE 缺位风险"
+      ]
+    }
+  ],
+  "decision_owner": "Arch_Agent",
+  "next_action": "G3 暂缓；G0 开放中。Arch 预审输入已登记，不计轮次；G3 正式开启后由 Arch 确认或更新，无需重交。C8 转 Coordinator 排期。"
+}

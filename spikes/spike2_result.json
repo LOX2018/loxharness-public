@@ -1,0 +1,30 @@
+{
+  "hello": [
+    true,
+    "200 {\"name\":\"magpie\",\"version\":\"0.1.4743\"}\n"
+  ],
+  "models_catalog": [
+    true,
+    "200, 8 groups: ['group/qwen3.8', 'group/zl', 'group/glm5', 'group/k3']"
+  ],
+  "route_explain": [
+    true,
+    "200 {\"route\":null,\"seq\":0,\"session\":\"spike-probe\"}\n"
+  ],
+  "usage": [
+    true,
+    "200 {\"period\":\"30d\",\"since\":\"2026-10-30T00:00:00+08:00\",\"calls\":5520,\"errors\":100,\"retried\":349,\"canceled\":336,\"loops\":1,\"in"
+  ],
+  "usage_requests": [
+    true,
+    "200 {\"callerKeys\":[],\"period\":\"30d\",\"rows\":[{\"route_id\":1795788443484,\"t\":\"2026-11-28T22:18:04.8438608+08:00\",\"agent\":\"alma\",\"provider\":\"workbuddy\",\"host\""
+  ],
+  "quotas": [
+    false,
+    "-1 timed out"
+  ],
+  "memory_mcp": [
+    true,
+    "405 POST JSON-RPC messages here (MCP Streamable HTTP)\n"
+  ]
+}

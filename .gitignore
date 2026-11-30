@@ -1,0 +1,5 @@
+.alma-snapshots
+.data_test/
+__pycache__/
+*.pyc
+mcp-results/

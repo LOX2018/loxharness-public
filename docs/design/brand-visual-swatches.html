@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loxharness 品牌色卡 · 真实色块</title>
+<style>
+  :root{--ink:#141B18;--sub:#4F6059;--line:#DCE3E0;--bg:#F7F9F8;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px;background:var(--bg);color:var(--ink);
+       font:15px/1.6 system-ui,"Segoe UI","PingFang SC",sans-serif}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:19px;margin:34px 0 12px;border-left:4px solid #1F6F5C;padding-left:10px}
+  .lead{color:var(--sub);margin:0 0 18px}
+  .note{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;
+        transition:transform .12s,box-shadow .12s}
+  .chip:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(10,15,13,.12)}
+  .sw{height:78px}
+  .meta{padding:8px 10px}
+  .nm{font-weight:600;font-size:13px}
+  .hx{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--sub)}
+  .use{font-size:12px;color:var(--sub);margin-top:2px;min-height:30px}
+  .ratio{font-size:11px;color:#1F6F5C;margin-top:2px}
+  .semgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .sem{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .semrow{padding:10px 12px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0}
+  .patch{padding:6px 10px;border-radius:6px;font-size:12px}
+  .tag{font-size:12px;color:var(--sub)}
+  footer{margin-top:40px;color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+  code{background:#EDF1EF;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>loxharness 品牌色卡</h1>
+<p class="lead">真实色块，点一下复制 HEX。深浅、用法都标在色块下面；<code>对比度</code>是设计稿的原始标注（见下方说明）。</p>
+
+<div class="note" id="warn">
+  <strong>关于「对比度」数字：</strong>设计稿 <code>brand-visual-palette.json</code> 的 <code>contrast_ratio</code> 一列<strong>混用了三种背景</strong>——浅色阶是「对白」、深色阶是「对 #0A0F0D」、深主题正文是「对 #141B18」，字段本身没标注基准。所以别把这一列当成统一的「对白分数」比较大小；要看是否达标，请按对应主题的实际背景单独算。本页已注明每块的实际基准。
+</div>
+
+<div id="app"></div>
+
+<footer>
+  数据来源：<code>docs/design/brand-visual-palette.json</code>（brand-visual-system:v0.1-draft，2026-11-30）<br>
+  色块为本页按 JSON 中的 HEX 直接渲染，未改任何设计取值。Coordinator 核验生成。
+</footer>
+
+<script>
+const GROUPS=[
+ {t:"主色 · 青绿 Teal（logo、主按钮、选中态）",key:"primary"},
+ {t:"辅色 · 暖琥珀 Amber（徽标、提示、高亮）",key:"secondary"},
+ {t:"强调色 · 蓝青 Blue（链接、可点元素、焦点环）",key:"accent"},
+ {t:"中性灰 Neutral（文字、边框、背景）",key:"neutral"}
+];
+const BASIS={light-bg:"对白 #FFFFFF",base:"对白 #FFFFFF",button:"对白 #FFFFFF",text:"对白 #FFFFFF",hover:"对白 #FFFFFF",
+  border:"对白 #FFFFFF",placeholder:"对白 #FFFFFF",graphic-only:"对白 #FFFFFF",
+  "dark-bg":"对近黑 #0A0F0D","dark-accent":"对近黑 #0A0F0D",
+  "dark-text":"对深底 #141B18","dark-text-alias":"对白 #FFFFFF"};
+// dark-text 里两类基准不同：浅底深标题(primary-700/accent-700)=对白；深主题正文(primary-300/accent-300)=对#141B18
+const WHITE_BASIS_NAMES=new Set(["primary-700","accent-700","neutral-950"]);
+const DATA=[
+["primary-50","#EAF4F0","大面积淡青绿背景"],["primary-100","#CFE7DC","卡片底"],["primary-200","#A2CFBC","深主题浅点缀"],["primary-300","#6FB197","深主题正文"],["primary-400","#3F8E73","仅图形/边框，禁白底正文"],["primary-500","#1F6F5C","品牌主色：logo、主按钮"],["primary-600","#175847","主按钮按下态"],["primary-700","#12453A","深色标题（浅底上）"],["primary-800","#0D342C","深底"],["primary-900","#08231E","最深底"],
+["secondary-50","#FBF3E7","提示条淡底"],["secondary-100","#F3E2C2","浅强调"],["secondary-200","#E6C48D","浅强调"],["secondary-300","#D6A75A","深主题点缀"],["secondary-400","#C58A38","仅图形/边框"],["secondary-500","#A86F24","辅助强调，禁正文"],["secondary-600","#8A591C","琥珀按钮（白字）"],["secondary-700","#6B4517","标题深文字"],
+["accent-50","#EAF2FA","淡蓝底"],["accent-100","#CFE0F2","浅底"],["accent-200","#A0C2E5","深点缀"],["accent-300","#6A9FD4","深主题正文"],["accent-400","#3D7FBE","图形/边框，禁正文"],["accent-500","#21649E","链接与焦点环"],["accent-600","#1A4F7D","按下态"],
+["neutral-0","#FFFFFF","浅色页面底"],["neutral-50","#F7F9F8","卡片底"],["neutral-100","#EDF1EF","分层底"],["neutral-200","#DCE3E0","分割线"],["neutral-300","#C2CDC8","禁用边框"],["neutral-400","#93A39C","占位符，禁正文"],["neutral-500","#6B7D75","次要图形，禁正文"],["neutral-600","#4F6059","次级正文"],["neutral-700","#3A4842","主正文色"],["neutral-800","#252F2B","深色次底"],["neutral-900","#141B18","深色页面底"],["neutral-950","#0A0F0D","深色按钮上的文字"]
+];
+const SEM=[
+ ["成功","#E6F4ED","#1B6E4A","#1B7A4B","白字 5.34 / 深主题用深色字 6.83"],
+ ["警告","#FDF3DE","#8A5A0B","#8A591C","白字 5.96 / 深主题用深色字 8.48"],
+ ["错误","#FCEAEA","#A32B2B","#C0392B","白字 5.44 / 深主题用深色字 4.76"],
+ ["信息","#E8F0FA","#1E5488","#2E6FB0","白字 5.23 / 深主题用深色字 4.90"]
+];
+function copy(t){navigator.clipboard&&navigator.clipboard.writeText(t);}
+function basisOf(n){
+  if(WHITE_BASIS_NAMES.has(n))return "对白 #FFFFFF";
+  if(n.endsWith("-900")||n.endsWith("-800")||n.endsWith("-200")&&n.startsWith("primary")||n.startsWith("secondary-300")||n.startsWith("accent-200"))return "对近黑 #0A0F0D";
+  if(n==="primary-300"||n==="accent-300")return "对深底 #141B18";
+  return "对白 #FFFFFF";
+}
+const app=document.getElementById('app');
+GROUPS.forEach(g=>{
+  const h=document.createElement('h2');h.textContent=g.t;app.appendChild(h);
+  const grid=document.createElement('div');grid.className='grid';
+  DATA.filter(d=>d[0].startsWith(g.key)).forEach(([n,hex,use])=>{
+    const chip=document.createElement('div');chip.className='chip';chip.title='点一下复制 '+hex;
+    const dark=h=>{const c=hex.replace('#','');const rgb=[0,2,4].map(i=>parseInt(c.slice(i,i+2),16));const l=(0.299*rgb[0]+0.587*rgb[1]+0.114*rgb[2])/255;return l<0.55?'#fff':'#141B18';};
+    chip.innerHTML=`<div class="sw" style="background:${hex};display:flex;align-items:flex-end;padding:8px;color:${dark(hex)}"><span style="font-size:11px">${n}</span></div>
+      <div class="meta"><div class="nm">${n}</div><div class="hx">${hex}</div><div class="use">${use}</div><div class="ratio">基准：${basisOf(n)}</div></div>`;
+    chip.onclick=()=>copy(hex);grid.appendChild(chip);
+  });
+  app.appendChild(grid);
+});
+const h=document.createElement('h2');h.textContent="状态色 · 对错的信号灯（淡底＋深字 + 实心块）";app.appendChild(h);
+const sg=document.createElement('div');sg.className='semgrid';
+SEM.forEach(([name,bg,fg,solid,contrast])=>{
+  const el=document.createElement('div');el.className='sem';
+  el.innerHTML=`<div class="semrow"><strong>${name}</strong>
+    <div class="bar" title="点一下复制 ${bg}"><span class="patch" style="background:${bg};color:${fg}" data-c="${bg}">提示条：淡底 + 深字</span><span class="tag">${bg} / ${fg}</span></div>
+    <div class="bar" title="点一下复制 ${solid}"><span class="patch" style="background:${solid};color:#fff" data-c="${solid}">实心按钮（浅主题白字）</span><span class="tag">${solid}</span></div>
+    <div class="tag">${contrast}</div></div>`;
+  el.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>copy(x.dataset.c));
+  sg.appendChild(el);
+});
+app.appendChild(sg);
+</script>
+</body>
+</html>
