@@ -14,7 +14,15 @@
     "round_no": 1,
     "max_rounds": 6,
     "deadline": "2026-11-29T12:00:00+08:00",
-    "to_agents": ["PM_Agent", "Design_Agent", "Arch_Agent", "FE_Agent", "BE_Agent", "QA_Agent", "SRE_Agent"]
+    "to_agents": [
+      "PM_Agent",
+      "Design_Agent",
+      "Arch_Agent",
+      "FE_Agent",
+      "BE_Agent",
+      "QA_Agent",
+      "SRE_Agent"
+    ]
   },
   "documents": [
     {
@@ -90,6 +98,14 @@
     }
   ],
   "decision_owner": "PM_Agent",
-  "change_requests": ["CHANGE-20261129-001（C1 材料口径统一，影响 G0/G1）"],
-  "next_action": "继续收集 G0 R1 输入；CHANGE-20261129-001 修订 master-brief/product-architecture 并重锁 sha256；PM 汇总需求分级 DECISION"
+  "change_requests": [
+    "CHANGE-20261129-001（C1 材料口径统一，影响 G0/G1）"
+  ],
+  "next_action": "继续收集 G0 R1 输入；CHANGE-20261129-001 修订 master-brief/product-architecture 并重锁 sha256；PM 汇总需求分级 DECISION",
+  "resolution": {
+    "decision": "docs/gates/DECISION-20261202-ARCH-RESOLUTION.md",
+    "decided_at": "2026-12-02T12:48:00+08:00",
+    "decided_by": "OW(LOX2018)",
+    "action": "reopen_g0_r1_with_new_scope"
+  }
 }

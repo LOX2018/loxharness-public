@@ -21,7 +21,7 @@ LoxHarness 是一个面向长周期复杂工作的本机 Agent harness。用户�
 
 | 状态 | 内容 | 事实来源 |
 |---|---|---|
-| 决策方向 | harness 品类、Python 核心 + React 前端、PostgreSQL 正式主库、magpie 能力级集成、验收即体验、项目隔离；执行框架仍在重新评估 | [`superpowers/DECISIONS.md`](superpowers/DECISIONS.md) 与 `docs/ADR/` |
+| 决策方向 | harness 品类、Python 核心 + React 前端、PostgreSQL 19 正式主库、magpie 唯一模型出口、DeerFlow 2.0.x 条件化内核、验收即体验、项目隔离 | [`superpowers/DECISIONS.md`](superpowers/DECISIONS.md) D-23–D-27 与 `docs/ADR/` |
 | 已有原型 | 事件目录、事件与事实同库事务、项目注册与策略、树投影、FastAPI 读取/写入原型、独立 spike | `p1/`、`loxharness/app.py`、`spikes/` |
 | 尚未实现 | 前端、专用命令接口、持久派发队列、运行核对器、完整证据库、版本绑定评审、体验门与真实闭环 | 源码目录现状 |
 | 已知能力限制 | magpie quotas 查询可能超时；本机 L0 逻辑隔离不等于 OS 或容器强隔离；L1 信号样例是人工构造数据 | P0 spike 报告 |
@@ -30,7 +30,7 @@ LoxHarness 是一个面向长周期复杂工作的本机 Agent harness。用户�
 
 `DECISIONS.md` 是产品与架构决策的唯一权威清单。实现建议不得默默改写其决策；本文件与决策清单冲突时，以清单为准，并先记录影响范围。旧 spec 或报告中写作“待裁决”的内容不能凌驾于较新的裁决。与代码行为冲突时，代码只证明“现在如何运行”，并不自动构成产品裁决。
 
-本文件采纳清单里的已裁决方向。旧 `2026-11-28-loxharness-design.md` 将 DeerFlow 当作生产执行适配器的原有建议，需以清单中“自研轻执行循环”的已裁决方向重新解释：DeerFlow 可以作为已隔离的参考或可选诊断适配对象，不是核心编排或事件事实源。
+本文件采纳清单里的已裁决方向。2026-12-02 OW 裁决（D-23–D-27）确认：DeerFlow 2.0.x 作为条件化执行内核，治理层自研，权威事实仍在 PostgreSQL；DeerFlow 的 checkpoint 只作工作记忆，不作为事件事实源。具体 tag 与四项 spike 门禁见 `docs/gates/DECISION-20261202-ARCH-RESOLUTION.md`。
 
 ## 2. 架构取舍
 
@@ -38,9 +38,9 @@ LoxHarness 是一个面向长周期复杂工作的本机 Agent harness。用户�
 
 | 路径 | 结构 | 代价与风险 | 结论 |
 |---|---|---|---|
-| 把 DeerFlow 或其他上游 harness 作为产品内核 | 直接复用其项目、运行状态与调度，再在其上追加治理 | 运行状态和治理事件来自不同事实源；项目隔离、评审语义及恢复边界与已裁决要求不符；上游细节容易渗透业务 | 不选作内核；只通过显式边界评估可复用能力 |
+| 把 DeerFlow 或其他上游 harness 作为产品内核 | 直接复用其项目、运行状态与调度，再在其上追加治理 | 运行状态和治理事件来自不同事实源；项目隔离、评审语义及恢复边界与已裁决要求不符；上游细节容易渗透业务 | 条件化采用 DeerFlow 2.0.x 作为执行内核（D-23），但只复用编排/checkpoint/subagent/收据能力；项目、运行状态与治理事件仍由本项目权威层持有 |
 | fork / 内嵌 magpie 源码或迁为 Go 核心 | 在进程内连接其内部包与 LoxHarness | 同 magpie 内部实现和发布节奏绑定，转离已裁决的 Python 核心，维护边界与部署成本上升 | 不采用；不 fork magpie |
-| Python 模块化单体，以接口挂接 magpie 能力 | 一个产品 API 与领域核心；PostgreSQL 保存权威业务状态；magpie 通过进程、网关和 MCP 能力接口连接 | 需实现领域规则并验证持久执行方案；跨进程调用仍须容错 | 架构建议；数据库方向见 ADR-004，执行运行时尚未定案 |
+| Python 模块化单体，以接口挂接 magpie 能力 | 一个产品 API 与领域核心；PostgreSQL 保存权威业务状态；magpie 通过进程、网关和 MCP 能力接口连接 | 需实现领域规则并验证持久执行方案；跨进程调用仍须容错 | 采用；数据库见 ADR-004，执行内核见 ADR-005 修订与 D-23 |
 
 ### 2.2 边界与初始演进阶段
 
