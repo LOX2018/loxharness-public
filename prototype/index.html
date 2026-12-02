@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LoxHarness 可视工作空间原型</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主内容</a>
+    <header class="app-header">
+      <div class="brand-row">
+        <a href="#/projects" class="brand">lox·harness</a>
+        <p class="tagline">Agent 运行时可视化原型</p>
+      </div>
+      <button id="menu-button" class="btn menu-button" type="button" aria-expanded="false" aria-controls="site-nav">打开菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="全局导航">
+        <div class="nav-heading">项目导航</div>
+        <ul id="nav-list"></ul>
+      </nav>
+      <div id="mock-banner" class="mock-banner" role="status">
+        <strong>原型演示：</strong>所有页面均为 mock 数据。未接入真实后端，不代表真实运行结果。
+      </div>
+    </header>
+    <main id="main" tabindex="-1" aria-live="polite"></main>
+    <div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
