@@ -1,15 +1,15 @@
 # loxharness 决策清单（唯一权威）
 
-版本：v0.3，2026-11-29。维护规则：决策变更记录在此，相关文档同步引用；历史 ADR 和验证报告保留历史语义。
+版本：v0.4，2026-12-02。维护规则：决策变更记录在此，相关文档同步引用；历史 ADR 和验证报告保留历史语义。
 本文件之前，所有文档里的"待裁决"字样作废。
 
-**状态：原 21 条决策于 2026-11-28 22:15 接受；2026-11-29 根据数据库评估及用户要求“把关于数据库的部分写入文档”，新增 D-22，并更新 D-06、D-20 中的数据库表述。正式主库方向为 PostgreSQL，当前代码仍是 SQLite 原型，尚未迁移。此次记录不表示其余架构已通过重新评估。**
+**状态：原 21 条决策于 2026-11-28 22:15 接受；2026-11-29 新增 D-22 并更新 D-06、D-20 的数据库表述；2026-12-02 经 OW 裁决新增 D-23–D-27，闭合执行内核、模型网关、自研边界、LoopForge 复用路径与正式主库口径。裁决记录见 `docs/gates/DECISION-20261202-ARCH-RESOLUTION.md`。当前代码仍是 SQLite 原型，尚未迁移。**
 
 ## 怎么使用这份清单
 
 你不需要逐条读全文。三种用法：
 
-1. **看全貌**：扫"编号 + 决策"两列；数据库本次变更重点见 D-22 与 ADR-004。
+1. **看全貌**：扫"编号 + 决策"两列；本次架构裁决重点见 D-23–D-27 与 `docs/gates/DECISION-20261202-ARCH-RESOLUTION.md`。
 2. **否决某条**：在聊天里说"否决 D-07，理由是……"，我改这张表 + 同步所有受影响文档。
 3. **追溯来源**：每条都标了"来源文档"，想知道为什么这么定，去那份文档看细节。
 
@@ -34,14 +34,19 @@
 
 | ID | 决策 | 级别 | 来源文档 | 一句话理由 | 影响什么 |
 |---|---|---|---|---|---|
-| D-06 | 原自研轻循环方向正重新评估；产品状态、领域事件和派发意图以 PostgreSQL 短事务保证一致；框架 checkpoint 能否同事务另行验证 | 🔴 | architecture-battle-report.md 第4份；ADR-004 | 更新数据库边界，不把共用数据库等同于框架状态原子提交，也不宣称外部副作用恰好一次 | 运行恢复、事务边界；自研/DBOS/LangGraph/Temporal 不在本次定案 |
-| D-07 | magpie 整体挂载（能力级整合），不 fork Go 源码 | 🔴 | magpie-integration-analysis.md + hermes-architecture-lessons.md + language-stack-decision.md | 积木不是浇筑；Hermes 生态好是因为扩展点而非功能多；fork 会锁死 Go 并丢掉 Python 生态 | 语言栈、集成方式、维护成本 |
-| D-08 | Python 核心 + React 前端 | 🟢 | language-stack-decision.md | 所有 harness 都是 Python/TS；执行生态在 Python | 技术栈选型 |
+| D-06 | 产品状态、领域事件和派发意图以 PostgreSQL 短事务保证一致；框架 checkpoint 能否同事务另行验证；执行内核口径由 D-23 闭合 | 🔴 | architecture-battle-report.md 第4份；ADR-004；D-23 | 不把共用数据库等同于框架状态原子提交，也不宣称外部副作用恰好一次 | 运行恢复、事务边界 |
+| D-07 | magpie 整体挂载（能力级整合），不 fork Go 源码；magpie 为唯一模型出口（见 D-24） | 🔴 | magpie-integration-analysis.md + hermes-architecture-lessons.md + language-stack-decision.md；D-24 | 积木不是浇筑；fork 会锁死 Go 并丢掉 Python 生态；双网关会造成双账本 | 语言栈、集成方式、维护成本 |
+| D-08 | Python 核心 + React 前端；执行内核按 D-23 复用 DeerFlow 2.0.x | 🟢 | language-stack-decision.md；ADR-005 修订；D-23 | 所有 harness 都是 Python/TS；执行生态在 Python | 技术栈选型、内核版本 |
 | D-12 | turn = 一次 LLM 补全（统一单位） | 🟡 | six-round-deep-dive.md 轮4 | 三处"轮"语义打架，统一可测 | 信号检测阈值、上下文预算 |
 | D-13 | EventKind 补 8 种 | 🟡 | six-round-deep-dive.md 轮4 | 走查发现 8 种事件无枚举，投影无从编译 | Event Store schema、成长树、SSE |
 | D-20 | 正式记忆/事实轻检索随主库采用 PostgreSQL；当前 SQLite 仅属原型；其它记忆组件按 ADR-003 及后续评估处理 | 🟢 | ADR-003；ADR-004 | 不并行维护两套正式存储，不因换库自动引入图谱或向量组件 | 存储与检索设计、P1/P3 排期 |
 | D-21 | 沙箱先 L0 逻辑隔离 + UI 明示，远端 E2B 可选 | 🟢 | tech-stack.md | Windows 无 Docker，不假装隔离 | 工具允许集、安全边界 |
 | D-22 | 正式产品主库 PostgreSQL；按最终项目需求选型，个人本机版本由产品托管数据库生命周期 | 🟢 | [ADR-004](../ADR/ADR-004-database-postgresql.md)；本次数据库评估与用户记录要求 | 多执行主体并发、项目关系约束和长期恢复优先；不因当前机器装了什么决定 | 取代 ADR-001 正式主库选择；含隔离、游标、迁移、备份；尚未实施 |
+| D-23 | 执行内核定案：DeerFlow 2.0.x 条件化 pin；四项配置可行性 spike（纯 PG 持久化 / Redis 非必装 / RAGFlow 可禁用 / 工具审批可开启）作为 G3→G4 门禁；任一失败转薄 LangGraph；Go 内核仅作有实测触发条件的逃生舱 | 🔴 | [ADR-005](../ADR/ADR-005-execution-kernel-deerflow.md) 2026-12-02 修订；[G3-recheck](../gates/G3-recheck-20261130.md)；[裁决记录](../gates/DECISION-20261202-ARCH-RESOLUTION.md) | 复用判据成立；Go 无成熟先例且无实测数据；不允许无数据切换 | 内核、版本、门禁、P1 实施 |
+| D-24 | 模型网关：magpie 为唯一模型出口；LiteLLM 不并行部署 | 🔴 | ADR-005 修订；[裁决记录](../gates/DECISION-20261202-ARCH-RESOLUTION.md) | 避免双网关、双账本与观测分裂 | 模型接入、成本记账、部署 |
+| D-25 | 自研边界：2 真 + 2 薄（①④真自研，②③复用原语加薄策略）；禁止重造 DeerFlow 的 memory/skills/subagents/RAG | 🔴 | [G3-recheck](../gates/G3-recheck-20261130.md) §R4；[裁决记录](../gates/DECISION-20261202-ARCH-RESOLUTION.md) | 2.0 已提供原语，差异化只在治理语义 | 工作量、模块边界、排期 |
+| D-26 | 复用路径：LoopForge 作为架构与数据契约参照；C 混合为主，P1 先走 B 最小切片，A（fork）仅在引擎级硬需求时启用；据此重开 ADR-004/005 受影响条款 | 🔴 | issue #1 评论（OW 2026-12-01）；[裁决记录](../gates/DECISION-20261202-ARCH-RESOLUTION.md) | 复用运营基建，保留领域层差异化 | 技术栈、P1 范围、ADR |
+| D-27 | 正式主库锁定 PostgreSQL 19；LoopForge 默认 MySQL 仅作参照，不跟随 | 🟢 | D-22；[ADR-004](../ADR/ADR-004-database-postgresql.md)；[裁决记录](../gates/DECISION-20261202-ARCH-RESOLUTION.md) | 事实唯一、RLS 与复合外键需要 | 迁移、部署、P1 |
 
 ## 评审与验收（D-09, D-10, D-14, D-18, D-19）
 

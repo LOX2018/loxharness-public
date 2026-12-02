@@ -119,7 +119,13 @@
       "max_rounds": 6,
       "status": "technical_re_review_in_progress",
       "scope": "OW 铁律：技术责任归 Agent 团队；复核 Go 自研合理性、外部成熟 harness、durability/退出条件、outbox 非 exactly-once、隔离与 UI 明示",
-      "inputs": ["FE-20261129-GO-R1-004", "BE-20261129-G3-R2-TECH-REVIEW-001", "PM-20261129-G3-R2-TECH-001", "DESIGN-20261129-G3-R2-001", "ARCH-AGENT-20261129-G3-R2-TECH-REVIEW-001"],
+      "inputs": [
+        "FE-20261129-GO-R1-004",
+        "BE-20261129-G3-R2-TECH-REVIEW-001",
+        "PM-20261129-G3-R2-TECH-001",
+        "DESIGN-20261129-G3-R2-001",
+        "ARCH-AGENT-20261129-G3-R2-TECH-REVIEW-001"
+      ],
       "abstain": [],
       "open_items": [
         "Arch+BE：主流框架采纳/不采纳理由表、Go 自研退出条件、outbox 非 exactly-once 证据、Rust ProvenAbsent/reconciling",
@@ -129,5 +135,11 @@
     }
   ],
   "decision_owner": "Arch_Agent",
-  "next_action": "G3 暂缓；G0 开放中。Arch 预审输入已登记，不计轮次；G3 正式开启后由 Arch 确认或更新，无需重交。C8 转 Coordinator 排期。"
+  "next_action": "G3 暂缓；G0 开放中。Arch 预审输入已登记，不计轮次；G3 正式开启后由 Arch 确认或更新，无需重交。C8 转 Coordinator 排期。",
+  "resolution": {
+    "decision": "docs/gates/DECISION-20261202-ARCH-RESOLUTION.md",
+    "decided_at": "2026-12-02T12:48:00+08:00",
+    "decided_by": "OW(LOX2018)",
+    "action": "resolved_by_ow; g3_to_g4_requires_four_spikes"
+  }
 }

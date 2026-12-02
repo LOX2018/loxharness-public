@@ -13,7 +13,7 @@
 1. 长时任务持久化：**LangGraph checkpoint + 自有 Transactional Outbox** 做 v1，Temporal 作为"任务跨服务编排复杂化"时的升级项；不要自研 checkpoint/outbox 语义。
 2. 事实层：**PostgreSQL + Transactional Outbox**（事件与业务同事务），Saga 只用于跨外部不可逆动作；幂等键强制。
 3. 进程形态：**模块化单体 + 一个伴随网关进程**（模型网关），按 12-factor 中适用项约束，不引入容器编排/sidecar 网格。
-4. 上游复用：**DeerFlow（Python/LangGraph）作为执行内核，LangGraph 作其底座，自研仅限治理层**；判据用 CHAOSS 指标 + OpenSSF Scorecard + SPDX/OSI，而非"找不到某语言版本"。
+4. 上游复用：**DeerFlow 2.0.x（Python/LangGraph）作为条件化执行内核，LangGraph 作其底座，自研按 2 真 + 2 薄收窄**；G4 前必须通过四项配置可行性 spike（纯 PG 持久化 / Redis 非必装 / RAGFlow 可禁用 / 工具审批可开启），失败转薄 LangGraph；判据用 CHAOSS 指标 + OpenSSF Scorecard + SPDX/OSI，而非"找不到某语言版本"。
 5. 文档：**C4（Context+Container+Component 三层）+ MADR 格式 ADR + arc42 轻量裁剪**。
 
 ---

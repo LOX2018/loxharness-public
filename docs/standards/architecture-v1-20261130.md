@@ -79,7 +79,7 @@
 │ └──────────────┬───────────────────────────────────────────┬────────────────────────┘   │
 │                │ stdio / Streamable HTTP (MCP)             │ stdio（伴随进程）           │
 │ ┌──────────────▼──────────────┐              ┌─────────────▼──────────────────────┐      │
-│ │ MCP Servers（按项目白名单）  │              │ 模型网关（伴随进程，LiteLLM）       │      │
+│ │ MCP Servers（按项目白名单）  │              │ 模型网关（magpie 单一出口）         │      │
 │ │ fs / git / shell / test /   │              │ provider 抽象 · 环节→模型配置 schema │      │
 │ │ 检索 / 项目自定义            │              │ fallback · 成本与延迟记账            │      │
 │ └─────────────────────────────┘              └─────────────┬──────────────────────┘      │
@@ -171,12 +171,12 @@
 
 | # | 组件 | 版本 | 许可 | 层 | 用途 | 核对 |
 |---|---|---|---|---|---|---|
-| 1 | DeerFlow | 工作区快照（版本待 pin） | MIT | 执行内核 | 子任务编排、context 隔离、checkpoint、工具收据、验收判定 | ✅ 本地快照实读 |
+| 1 | DeerFlow | 2.0.x（G4 锁定具体 tag） | MIT | 执行内核 | 子任务编排、context 隔离、checkpoint、工具收据、验收判定 | ⚠️ 待四项 spike |
 | 2 | LangGraph | 1.2.24 | MIT | 执行内核/状态机 | StateGraph 表达评审回流，checkpointer 断点续跑 | ✅ pyproject |
 | 3 | langgraph-checkpoint | ≥4.3.0 | MIT | 事实层 | 线程级持久化 | ✅ pyproject |
-| 4 | LiteLLM | ≥1.83.0 | MIT | 模型网关 | 多 provider 统一、成本记账 | ✅ pyproject |
+| 4 | magpie（模型出口） | 现行，版本待 G4 锁定 | 见上游许可 | 模型网关 | 唯一模型出口、多 provider 统一、配额与成本记账 | ⚠️ 版本/许可待核 |
 | 5 | MCP Python SDK | ≥1.30.0 | MIT | 接口层 | MCP Host/Server，stdio + Streamable HTTP | ✅ pyproject |
-| 6 | PostgreSQL | G4 锁定（建议 16/17） | PostgreSQL License | 事实层 | 事件表 + outbox + projections + checkpoints | ⚠️ 版本未定 |
+| 6 | PostgreSQL | 19（D-27） | PostgreSQL License | 事实层 | 事件表 + outbox + projections + checkpoints | ⚠️ 迁移未实施 |
 | 7 | @xyflow/react（React Flow） | 13.0.3 | MIT | UI | 成长树/框架图 DOM/SVG 渲染，平移缩放、mini-map | ✅ npm registry |
 | 8 | d3-hierarchy | 3.1.3 | ISC | UI | 树层级坐标计算 | ✅ npm registry |
 | 9 | @tanstack/react-query | 5.108.4 | MIT | UI | 服务端状态缓存、失效、重取 | ✅ npm registry |
@@ -228,11 +228,13 @@
 ## 7. 自研 vs 复用边界（一句话版）
 
 复用：执行、持久化、消息投递、模型接入、图布局渲染、评测模板。
-自研只有四件事，且这四件没有任何开源项目提供：
-1. 评审对象绑定产物版本、新版本使旧批准失效；
-2. 作者≠评审、独立产出互不可见的隔离策略；
-3. 项目级 skills/MCP/模型允许集注入与运行快照；
-4. 事件流→成长树/视窗七问的投影与验收门。
+自研按 **2 真 + 2 薄** 收窄（D-25）：
+1. **真自研**：评审对象绑定产物版本、新版本使旧批准失效；
+2. **薄策略**：作者≠评审、独立产出互不可见的隔离策略（复用 DeerFlow subagent 隔离原语）；
+3. **薄策略**：项目级 skills/MCP/模型允许集注入与运行快照（复用 DeerFlow 配置原语）；
+4. **真自研**：事件流→成长树/视窗七问的投影与验收门。
+
+禁止重造 DeerFlow 已提供的 memory / skills / subagents / RAG 原语。
 
 ---
 
@@ -240,7 +242,7 @@
 
 | # | 项 | 影响 | 处理 |
 |---|---|---|---|
-| R1 | DeerFlow 版本未 pin，CHAOSS 维护指标未实测 | 复用决策的量化依据缺一半 | G4 前补 Bus factor / 发布节奏 / issue 关闭率 |
+| R1 | DeerFlow 2.0.x 具体 tag 未 pin，四项 spike 未实测，CHAOSS 维护指标未实测 | 复用决策的量化依据与配置可行性未闭合 | G4 前完成四项 spike，并补 Bus factor / 发布节奏 / issue 关闭率 |
 | R2 | PostgreSQL 版本与"一键托管"能力未验证 | 安装体验可能伤害新手友好 | 回退方案：SQLite(WAL) + 同事务 outbox |
 | R3 | React Flow 节点量级阈值未核对 | 成长树规模化后可能掉帧 | 原型阶段实测，超限转 Cytoscape |
 | R4 | elkjs 为 EPL-2.0 | 若作为运行时依赖需评估许可兼容 | 只做构建期/备用，不进主路径 |
